@@ -1,5 +1,9 @@
 # Dylan Portfolio — Homepage
 
+> Site: https://dylantran.me. README này viết từ bản homepage đầu tiên, một số chỗ đã cũ.
+> Tài liệu đang cập nhật: [`CLAUDE.md`](CLAUDE.md) (tổng quan, cách chạy, quy ước) và
+> [`docs/HANDOFF.md`](docs/HANDOFF.md) (lịch sử, lý do các quyết định).
+
 Homepage build theo Figma *“Home – for claude”* (frame **Home** + **Home – Work focus**), với slider và motion mô phỏng section *“Create spaces that put people…”* trên [noho.ink](https://noho.ink/).
 
 ## Chạy thử
@@ -53,7 +57,7 @@ assets/fonts/         Manrope 600/800 (latin, latin-ext, vietnamese)
 - **Dự án**: sửa `assets/js/data.js` (title, tags, year, image, color, lead…). Thứ tự trong mảng = thứ tự trên slider; lúc vừa load, dải ảnh căn giữa như frame Figma.
 - **Ảnh**: thay `assets/img/project-0X.jpg`, nên giữ tỉ lệ 331:243, rộng ≥1300px để lúc phóng ×1.95 vẫn nét.
 - **Avatar**: trong `index.html`, thay 2 khối placeholder bằng `<img class="avatar__img" src="assets/img/avatar.jpg" alt="Dylan">`.
-- **Menu**: `#cv`, `#about` đang là placeholder; Contact là `mailto:hello@example.com`.
+- **Menu**: `#cv` (My CV) vẫn là placeholder; email liên hệ là `hello@dylantran.me` (HTML các trang + `assets/js/connect.js`).
 
 ## Tinh chỉnh motion
 Trong `assets/js/home.js` → `CONFIG`:

@@ -29,6 +29,13 @@ vì sao code đang như vậy.
 - **Deploy (Netlify, project `dylan-tran-portfolio`)**: `python tools/make_dist.py` → kéo thả `dist/`
   vào https://app.netlify.com/projects/dylan-tran-portfolio/deploys. Connector Netlify upload
   zip một lần nên hỏng với site ~50MB (lỗi 500) — đừng thử lại cách đó. `dist/` sinh ra, đừng sửa tay.
+- **Domain**: https://dylantran.me (www → chuyển về tên miền gốc), DNS ở Cloudflare, trỏ vào project
+  Netlify trên; https://dylan-tran-portfolio.netlify.app vẫn chạy. Email trên site: `hello@dylantran.me`
+  (HTML các trang + `connect.js`), Cloudflare Email Routing chuyển tiếp về hộp thư riêng của Dylan.
+- **Git**: https://github.com/tranduchoanglan2-dotcom/ui-ux_portfolio (**public**, nhánh `main`).
+  Thư mục này có `credential.helper` riêng (git config local) nên luôn push bằng tài khoản
+  `tranduchoanglan2-dotcom`, dù `gh` đang active tài khoản khác; commit dùng email noreply của GitHub.
+  Repo public → không commit secret, token hay email riêng. `dist/` nằm trong `.gitignore`.
 - Không có test tự động. Kiểm tra bằng Playwright hoặc Chrome: viewport 1440×982 (kích thước frame Figma),
   chờ ~6.5s cho preloader, rồi rê chuột/click và chụp màn hình. Khung Browser trong app bóp
   requestAnimationFrame khi cửa sổ không ở trước → motion chạy chậm, đừng tin timing ở đó.
@@ -141,7 +148,7 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
 - Case study chỉ có bản 1920 trong Figma: trên điện thoại chữ trong ảnh rất nhỏ.
 - Chữ lớn trang About là Manrope 700 nhưng chỉ có file 600/800 → đang hiển thị bằng 800.
   Thêm `manrope-*-700-normal.woff2` + `@font-face` là khớp Figma.
-- Chưa có git. Nên `git init` + commit đầu tiên để các thử nghiệm sau dễ quay lại.
+- Netlify chưa nối với repo GitHub: deploy vẫn bằng kéo thả `dist/`. Nối repo thì mỗi lần push là tự deploy.
 - Thử nghiệm đang bật mặc định, tắt được: khung ảnh Other projects chạy theo chuột
   (`works.js` → `followMouse`), kiểu Mask cho ảnh Other projects (`revealStyle`), nút EN/VI
   (G › Language), thanh cuộn overlay (G › Site), pill gợi ý homepage (G › Home · slider).

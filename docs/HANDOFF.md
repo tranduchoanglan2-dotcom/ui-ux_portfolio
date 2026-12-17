@@ -377,6 +377,20 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   Group 3312:63219, image 3295:62309, Frame 3221:57303) nằm
   ngoài 4 frame nên không vào site. Winni (3297:62356) nằm ở section khác, không xuất lại lần này.
 
+## 18. Tên miền, email, Git (16–17/12)
+- **Tên miền** `dylantran.me`: DNS ở Cloudflare, gắn vào project Netlify `dylan-tran-portfolio`
+  (www chuyển về tên miền gốc). Đã chạy https ngày 17/12.
+- **Email** trên site đổi từ gmail sang `hello@dylantran.me` (một phiên chat phụ làm 16/12): mọi trang
+  HTML + panel Let's talk (`connect.js`). Thư gửi tới được Cloudflare Email Routing chuyển tiếp về
+  hộp thư riêng (MX `route*.mx.cloudflare.net`); không ghi địa chỉ đích vào repo.
+- **Git** (17/12): `git init`, commit đầu `f2900f4`, đẩy lên
+  https://github.com/tranduchoanglan2-dotcom/ui-ux_portfolio (public, người dùng tự tạo repo).
+  Máy đăng nhập `gh` bằng 2 tài khoản; tài khoản active là tài khoản khác, nên thư mục này đặt
+  `credential.helper` local lấy token của `tranduchoanglan2-dotcom` (`gh auth token -u …`) — không
+  đổi tài khoản active của máy. `user.name` "Dylan Tran", `user.email` noreply GitHub.
+  `.gitignore`: `dist/`, `__pycache__/`, `.claude/settings.local.json`, rác hệ điều hành.
+  `.gitattributes`: `* text=auto eol=lf` (máy có `core.autocrlf=true`; dự án dùng LF).
+
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
 rê chuột tới item, chụp màn hình, so cạnh nhau với ảnh chụp Figma (`get_screenshot`), đọc
