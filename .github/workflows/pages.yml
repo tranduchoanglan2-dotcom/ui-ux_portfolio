@@ -17,12 +17,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build và deploy là 2 job riêng (mẫu chính thức của GitHub). Khi gộp một job, deploy-pages chạy
+# ngay sau upload và hay báo 'No artifacts named "github-pages" were found' (3/5 lần, 17/12).
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - name: Build dist/
@@ -31,5 +30,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

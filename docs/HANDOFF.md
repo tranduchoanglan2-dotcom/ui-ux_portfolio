@@ -411,7 +411,11 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
   `.gitattributes`: `* text=auto eol=lf` (máy có `core.autocrlf=true`; dự án dùng LF). Vài file trên
   máy vẫn CRLF, repo lưu LF, nên md5 file trên mạng khác file trên máy dù nội dung như nhau.
 - **GitHub Pages** (17/12, người dùng muốn host luôn trên GitHub): `.github/workflows/pages.yml`
-  (checkout → `python3 tools/make_dist.py` → upload-pages-artifact → deploy-pages). Pages bật kiểu
+  (job `build`: checkout → `python3 tools/make_dist.py` → upload-pages-artifact; job `deploy`:
+  deploy-pages). Ban đầu là một job; 3/5 lần push đầu deploy-pages báo `No artifacts named
+  "github-pages" were found` dù upload thành công (GitHub chưa thấy artifact ngay sau upload),
+  nên 17/12 tách thành 2 job theo mẫu chính thức. Site không đổi khi deploy lỗi: xem tab Actions
+  hoặc API `…/actions/runs` (repo public, đọc không cần đăng nhập). Pages bật kiểu
   `workflow` và custom domain `dylantran.me` đều đặt qua API (deploy bằng Actions không cần file
   CNAME). Site không dùng tính năng riêng của Netlify (không `_headers`/`_redirects`), link nội bộ đều
   tương đối nên chạy được cả dưới `…github.io/ui-ux_portfolio/`; đã thử trong Chrome trước khi gắn
