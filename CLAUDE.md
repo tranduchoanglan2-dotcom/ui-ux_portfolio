@@ -68,7 +68,8 @@ assets/vendor/  gsap 3.15 (+CustomEase, ScrollTrigger, SplitText), lenis 1.3, li
 assets/icons/   favicon.svg + favicon.ico + apple-touch-icon.png (ô vuông tím của logo cũ, link trong <head> mọi trang)
 assets/img/     covers/cover-01…06.webp (+ .jpg gốc; 331:243, ảnh thật từ Figma Home 3265:50747),
                 avatar-pixel.webp + avatar-real.webp (tách nền, Figma 3340:63972; avatar.jpg cũ không dùng);
-                project-01…07.jpg, other/other-*.jpg (448:337) — placeholder
+                other/other-*.webp (9 dự án thật, Figma 3370:117874, 1212×948; khung preview 448:337 cắt ~2% trên/dưới);
+                project-01…07.jpg, other/other-*.jpg (list cũ, không còn dùng) — placeholder
 assets/case/<id>/  Lát case study <nn>-<960|1440|1920|2880>.avif|webp (vime, mseller, locapay, kept, winni)
 tools/          slice_case_study.py + case-studies.json (band Figma → lát ảnh + manifest, alt text)
 ```
@@ -146,6 +147,9 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
 - Avatar pixel → ảnh thật: section `3340:63972` (pixel `3339:63769`, ảnh thật `3340:63969`, nền `#D6CAF7`).
 - Let's talk: frame "Home" `3300:62943` (Dialog `3300:62986`); hover email `3300:63212`;
   pill homepage `3300:63213`.
+- Other projects (ảnh + link từng dự án): section `3370:117874`, mỗi ảnh một frame 808×632.
+- Connector Figma phải đăng nhập đúng tài khoản sở hữu file; tài khoản khác báo "could not access"
+  (17/12 phải kết nối lại).
 
 ## Còn trống / có thể làm tiếp
 - Chưa có trang My CV (`#cv` là placeholder). Link LinkedIn/Behance/Dribbble trong Let's talk là `#`.

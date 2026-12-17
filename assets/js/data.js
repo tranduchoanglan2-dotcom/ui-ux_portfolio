@@ -95,17 +95,19 @@ window.PROJECTS = [
 
 /* --------------------------------------------------------------------------
    "Other projects" list on works.html (madeinevolve-style rows).
-   image: preview shown on hover (≈896×674, ratio 448:337)
-   url:   optional - leave empty for a non-clickable row
+   image: preview shown on hover. Figma section 3370:117874 (frames 808×632, exported
+          1.5× → 1212×948 WebP); the 448:337 preview frame crops ~2% top and bottom
+   url:   optional - leave empty for a non-clickable row; http(s) links open in a new tab
+   services: comma list, services first, then the domain (rows wrap only between items)
    -------------------------------------------------------------------------- */
 window.OTHER_PROJECTS = [
-  { name: 'mSeller', contribution: 'Contractor', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-mseller.jpg', url: 'project.html?p=mseller' },
-  { name: 'Mass&Matter', contribution: 'Freelance', services: 'Store Management, System Integration, Performance Marketing, SEO, CRO', image: 'assets/img/other/other-massmatter.jpg', url: '' },
-  { name: 'Mac’s Heating', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-macs.jpg', url: '' },
-  { name: 'NINA', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-nina.jpg', url: '' },
-  { name: 'John Hawk’s Training', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-johnhawk.jpg', url: '' },
-  { name: 'TravelCraft', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-travelcraft.jpg', url: '' },
-  { name: 'Hicomply', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-hicomply.jpg', url: '' },
-  { name: 'AnVui Interchange', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-anvui.jpg', url: '' },
-  { name: 'AnVui Interchange', contribution: 'Freelance', services: 'Design UX/UI, Shopify Development, System Integration, SEO', image: 'assets/img/other/other-anvui2.jpg', url: '' }
+  { name: 'KAS 26', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, Infrastructure', image: 'assets/img/other/other-kas26.webp', url: 'https://kas-26-website.webflow.io/' },
+  { name: 'Food from the Heart', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, Non-profit', image: 'assets/img/other/other-ffth.webp', url: 'https://www.foodfromtheheart.sg/' },
+  { name: 'Hicomply', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, Compliance SaaS', image: 'assets/img/other/other-hicomply.webp', url: 'https://www.hicomply.com/' },
+  { name: 'PervasID', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, RFID Technology', image: 'assets/img/other/other-pervasid.webp', url: 'https://pervasid.webflow.io/' },
+  { name: 'EXA Infrastructure', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, Telecom Infrastructure', image: 'assets/img/other/other-exa.webp', url: 'https://www.exainfra.net/' },
+  { name: 'Mass&Matter', contribution: 'Freelance', services: 'Design UX/UI, Ecommerce, Home & Living', image: 'assets/img/other/other-massmatter.webp', url: '' },
+  { name: 'SubOptic', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, Subsea Telecom', image: 'assets/img/other/other-suboptic.webp', url: 'https://www.suboptic.org/' },
+  { name: 'Passion Ball', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, Fundraising Event', image: 'assets/img/other/other-passionball.webp', url: 'https://passionball.foodfromtheheart.sg/' },
+  { name: 'Agilitee', contribution: 'Freelance', services: 'Design UX/UI, Webflow Development, AI & Software', image: 'assets/img/other/other-agilitee.webp', url: 'https://www.agilitee.com/' }
 ];

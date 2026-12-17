@@ -44,13 +44,16 @@
   /* ---------- Render: other projects ---------- */
   const rowsHTML = others.map((o, i) => {
     const tag = o.url ? 'a' : 'div';
-    const href = o.url ? ` href="${o.url}"` : '';
+    const external = /^https?:\/\//i.test(o.url || '');   // live site → new tab, no page transition
+    const href = o.url ? ` href="${o.url}"${external ? ' target="_blank" rel="noopener"' : ''}` : '';
+    // each comma item stays on one line, so a wrap never splits "Non-profit" or "AI & Software"
+    const services = String(o.services || '').split(/,\s*/).map((s) => `<span class="nw">${s}</span>`).join(', ');
     return `
     <${tag} class="orow others__grid" data-i="${i}"${href}>
       <span class="orow__cell c1"><span class="mask"><span class="r"><span class="n">${o.name}</span></span></span></span>
       <span class="orow__cell c2"><span class="mask"><span class="r"><span class="n">${o.contribution}</span></span></span></span>
       <span class="orow__cell c3"></span>
-      <span class="orow__cell c4"><span class="mask"><span class="r"><span class="n">${o.services}</span></span></span></span>
+      <span class="orow__cell c4"><span class="mask"><span class="r"><span class="n">${services}</span></span></span></span>
     </${tag}>`;
   }).join('');
   list.insertAdjacentHTML('beforeend', rowsHTML);

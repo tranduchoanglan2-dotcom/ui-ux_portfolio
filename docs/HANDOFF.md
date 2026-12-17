@@ -377,6 +377,25 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   Group 3312:63219, image 3295:62309, Frame 3221:57303) nằm
   ngoài 4 frame nên không vào site. Winni (3297:62356) nằm ở section khác, không xuất lại lần này.
 
+## 18. Other projects: 9 dự án thật (17/12)
+Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi phía trên).
+- Thay toàn bộ list placeholder cũ (mSeller, Mac's Heating, NINA, AnVui…) bằng: KAS 26,
+  Food from the Heart, Hicomply, PervasID, EXA Infrastructure, Mass&Matter, SubOptic, Passion Ball,
+  Agilitee (thứ tự theo lưới Figma). Tên lấy từ `<title>` của từng site.
+- Service/Domain do Claude điền theo lời người dùng: "đa phần là tôi design hoặc build trên
+  Webflow", riêng Mass&Matter là ecommerce, chỉ có bản design, không có link live
+  (frame ghi "ko có link"). Mặc định `Design UX/UI, Webflow Development, <lĩnh vực>`;
+  Contribution để `Freelance`. Người dùng có thể sửa từng dòng trong `data.js`.
+- Ảnh: `download_assets` 1.5× → `assets/img/other/other-<id>.webp` 1212×948 q80, tổng ~570 KB
+  (tải sẵn vì preview nằm trong layer ẩn). Khung preview giữ 448:337 (Figma Works), ảnh 808:632
+  nên bị cắt ~2% trên/dưới. Ảnh `.jpg` cũ vẫn để trong thư mục, không còn dùng.
+- `works.js`: link `http(s)` mở tab mới (`target="_blank" rel="noopener"`, core.js bỏ qua nên
+  không chạy chuyển trang). Cột Service/Domain tách theo dấu phẩy, mỗi mục một
+  `<span class="nw">` không xuống dòng, nên chỉ ngắt giữa các mục (trước đó ngắt "Non-/profit").
+- CSS: `.orow .c4 .mask` thêm `padding-left: 18uw`. Dòng chỉ có một hàng chữ thì ô co vừa chữ,
+  nên khi hover chữ dịch -18 bị mask cắt mất chữ đầu (gặp ở Mass&Matter). Mobile đặt lại 0.
+- Bản dịch VI cho 9 chuỗi Service/Domain mới trong `i18n.js` (giữ 2 chuỗi cũ).
+
 ## 19. Tên miền, email, Git, GitHub Pages (16–17/12)
 - **Tên miền** `dylantran.me`: DNS ở Cloudflare, gắn vào project Netlify `dylan-tran-portfolio`
   (www chuyển về tên miền gốc). Đã chạy https ngày 17/12.

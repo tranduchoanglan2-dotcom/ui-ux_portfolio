@@ -632,6 +632,9 @@ a.orow { cursor: pointer; }
 .orow__cell .n { display: block; transition: transform .6s var(--ease-our); }
 .orow .c2 { padding-left: calc(9 * var(--uw)); }
 .orow .c4 { justify-self: end; text-align: right; max-width: calc(366 * var(--uw)); margin-right: calc(-1 * var(--uw)); }
+.orow .c4 .nw { white-space: nowrap; }   /* works.js: one span per comma item */
+/* room for the -18 hover shift: a one-line cell shrinks to its text, so without it the mask cuts the first letters */
+.orow .c4 .mask { padding-left: calc(18 * var(--uw)); }
 .orow.is-active .c1 .n { transform: translateX(calc(14 * var(--uw))); }
 .orow.is-active .c4 .n { transform: translateX(calc(-18 * var(--uw))); }
 
@@ -681,6 +684,7 @@ a.orow { cursor: pointer; }
   .orow .c2 { padding-left: 0; opacity: .5; text-align: right; }
   .orow .c3 { display: none; }
   .orow .c4 { grid-column: 1 / -1; justify-self: start; text-align: left; max-width: none; opacity: .5; margin: 0; }
+  .orow .c4 .mask { padding-left: 0; }
   .others__highlight, .others__overlay { display: none; }
   .works { padding-bottom: 56px; }
 }

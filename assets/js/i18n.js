@@ -70,6 +70,15 @@
     'Freelance': 'Freelance',
     'Design UX/UI, Shopify Development, System Integration, SEO': 'Thiết kế UX/UI, Phát triển Shopify, Tích hợp hệ thống, SEO',
     'Store Management, System Integration, Performance Marketing, SEO, CRO': 'Quản lý cửa hàng, Tích hợp hệ thống, Performance Marketing, SEO, CRO',
+    'Design UX/UI, Webflow Development, Infrastructure': 'Thiết kế UX/UI, Phát triển Webflow, Hạ tầng',
+    'Design UX/UI, Webflow Development, Non-profit': 'Thiết kế UX/UI, Phát triển Webflow, Phi lợi nhuận',
+    'Design UX/UI, Webflow Development, Compliance SaaS': 'Thiết kế UX/UI, Phát triển Webflow, SaaS tuân thủ',
+    'Design UX/UI, Webflow Development, RFID Technology': 'Thiết kế UX/UI, Phát triển Webflow, Công nghệ RFID',
+    'Design UX/UI, Webflow Development, Telecom Infrastructure': 'Thiết kế UX/UI, Phát triển Webflow, Hạ tầng viễn thông',
+    'Design UX/UI, Ecommerce, Home & Living': 'Thiết kế UX/UI, Thương mại điện tử, Nội thất',
+    'Design UX/UI, Webflow Development, Subsea Telecom': 'Thiết kế UX/UI, Phát triển Webflow, Viễn thông cáp biển',
+    'Design UX/UI, Webflow Development, Fundraising Event': 'Thiết kế UX/UI, Phát triển Webflow, Sự kiện gây quỹ',
+    'Design UX/UI, Webflow Development, AI & Software': 'Thiết kế UX/UI, Phát triển Webflow, AI & Phần mềm',
     // about
     'Intro': 'Giới thiệu',
     'I’m Dylan, a product designer with 3 years across ecommerce, finance, healthcare and B2B software. I work from research to developer handoff, with a soft spot for design systems and motion.':
