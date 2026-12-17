@@ -377,7 +377,7 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   Group 3312:63219, image 3295:62309, Frame 3221:57303) nằm
   ngoài 4 frame nên không vào site. Winni (3297:62356) nằm ở section khác, không xuất lại lần này.
 
-## 18. Tên miền, email, Git (16–17/12)
+## 19. Tên miền, email, Git, GitHub Pages (16–17/12)
 - **Tên miền** `dylantran.me`: DNS ở Cloudflare, gắn vào project Netlify `dylan-tran-portfolio`
   (www chuyển về tên miền gốc). Đã chạy https ngày 17/12.
 - **Email** trên site đổi từ gmail sang `hello@dylantran.me` (một phiên chat phụ làm 16/12): mọi trang
@@ -389,7 +389,17 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   `credential.helper` local lấy token của `tranduchoanglan2-dotcom` (`gh auth token -u …`) — không
   đổi tài khoản active của máy. `user.name` "Dylan Tran", `user.email` noreply GitHub.
   `.gitignore`: `dist/`, `__pycache__/`, `.claude/settings.local.json`, rác hệ điều hành.
-  `.gitattributes`: `* text=auto eol=lf` (máy có `core.autocrlf=true`; dự án dùng LF).
+  `.gitattributes`: `* text=auto eol=lf` (máy có `core.autocrlf=true`; dự án dùng LF). Vài file trên
+  máy vẫn CRLF, repo lưu LF, nên md5 file trên mạng khác file trên máy dù nội dung như nhau.
+- **GitHub Pages** (17/12, người dùng muốn host luôn trên GitHub): `.github/workflows/pages.yml`
+  (checkout → `python3 tools/make_dist.py` → upload-pages-artifact → deploy-pages). Pages bật kiểu
+  `workflow` và custom domain `dylantran.me` đều đặt qua API (deploy bằng Actions không cần file
+  CNAME). Site không dùng tính năng riêng của Netlify (không `_headers`/`_redirects`), link nội bộ đều
+  tương đối nên chạy được cả dưới `…github.io/ui-ux_portfolio/`; đã thử trong Chrome trước khi gắn
+  tên miền: không lỗi console, ảnh đủ, case study bản 16/12.
+  DNS cũ (Netlify): A `@` 52.74.6.109 + 13.215.239.219, AAAA 2406:da18:b3d:e201::258, CNAME `www` →
+  `dylan-tran-portfolio.netlify.app`. Thay bằng A `@` 185.199.108/109/110/111.153 và CNAME `www` →
+  `tranduchoanglan2-dotcom.github.io`, DNS only (để GitHub cấp chứng chỉ). Giữ nguyên MX/TXT (email).
 
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,

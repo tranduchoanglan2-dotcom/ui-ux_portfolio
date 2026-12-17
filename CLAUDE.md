@@ -26,11 +26,16 @@ vì sao code đang như vậy.
 - Panel chỉnh thông số: phím **G** (ẩn mặc định).
 - Bản Pixel: `pixel.html` hoặc `index.html?fx=pixel`; về bản gốc: `?fx=original`.
 - Preloader chỉ chạy lần đầu trong một tab (sessionStorage `dp:visited`) — muốn xem lại thì mở tab mới.
-- **Deploy (Netlify, project `dylan-tran-portfolio`)**: `python tools/make_dist.py` → kéo thả `dist/`
+- **Deploy (GitHub Pages)**: push lên `main` → workflow `.github/workflows/pages.yml` chạy
+  `tools/make_dist.py` rồi đăng `dist/` (~1 phút, xem tab Actions của repo). Site trên mạng là commit
+  đã push, không phải file đang sửa trên máy. `dist/` sinh ra, đừng sửa tay.
+- **Netlify (dự phòng, project `dylan-tran-portfolio`)**: `python tools/make_dist.py` → kéo thả `dist/`
   vào https://app.netlify.com/projects/dylan-tran-portfolio/deploys. Connector Netlify upload
-  zip một lần nên hỏng với site ~50MB (lỗi 500) — đừng thử lại cách đó. `dist/` sinh ra, đừng sửa tay.
-- **Domain**: https://dylantran.me (www → chuyển về tên miền gốc), DNS ở Cloudflare, trỏ vào project
-  Netlify trên; https://dylan-tran-portfolio.netlify.app vẫn chạy. Email trên site: `hello@dylantran.me`
+  zip một lần nên hỏng với site ~50MB (lỗi 500) — đừng thử lại cách đó.
+- **Domain**: https://dylantran.me (www → chuyển về tên miền gốc), DNS ở Cloudflare. 17/12 chuyển từ
+  Netlify sang GitHub Pages: tên miền đã gắn ở repo Settings › Pages; DNS đúng là A `@` →
+  185.199.108/109/110/111.153 và CNAME `www` → `tranduchoanglan2-dotcom.github.io`, chế độ DNS only
+  (`nslookup dylantran.me` ra 185.199.x.153 là đã trỏ về GitHub). Email trên site: `hello@dylantran.me`
   (HTML các trang + `connect.js`), Cloudflare Email Routing chuyển tiếp về hộp thư riêng của Dylan.
 - **Git**: https://github.com/tranduchoanglan2-dotcom/ui-ux_portfolio (**public**, nhánh `main`).
   Thư mục này có `credential.helper` riêng (git config local) nên luôn push bằng tài khoản
@@ -148,7 +153,8 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
 - Case study chỉ có bản 1920 trong Figma: trên điện thoại chữ trong ảnh rất nhỏ.
 - Chữ lớn trang About là Manrope 700 nhưng chỉ có file 600/800 → đang hiển thị bằng 800.
   Thêm `manrope-*-700-normal.woff2` + `@font-face` là khớp Figma.
-- Netlify chưa nối với repo GitHub: deploy vẫn bằng kéo thả `dist/`. Nối repo thì mỗi lần push là tự deploy.
+- Chuyển sang GitHub Pages (17/12): khi DNS đã trỏ về GitHub và có chứng chỉ, bật Enforce HTTPS
+  (repo Settings › Pages) rồi gỡ tên miền khỏi project Netlify.
 - Thử nghiệm đang bật mặc định, tắt được: khung ảnh Other projects chạy theo chuột
   (`works.js` → `followMouse`), kiểu Mask cho ảnh Other projects (`revealStyle`), nút EN/VI
   (G › Language), thanh cuộn overlay (G › Site), pill gợi ý homepage (G › Home · slider).
