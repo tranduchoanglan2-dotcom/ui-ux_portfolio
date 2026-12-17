@@ -15,6 +15,8 @@
 (() => {
   const { gsap, Cursor, Transition } = window.DP;
   const DP = window.DP;
+  const escapeHTML = value => String(value ?? '').replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const projects = (window.PROJECTS || []).filter((p) => p.featured !== false);
   const others = window.OTHER_PROJECTS || [];
 
@@ -28,14 +30,14 @@
 
   /* ---------- Render: cards ---------- */
   grid.innerHTML = projects.map((p) => `
-    <a class="card" href="project.html?p=${encodeURIComponent(p.id)}" aria-label="${p.title} - ${p.tags}, ${p.year}">
+    <a class="card" href="project.html?p=${encodeURIComponent(p.id)}" aria-label="${escapeHTML(p.title)} - ${escapeHTML(p.tags)}, ${escapeHTML(p.year)}">
       <span class="card__media"><span class="card__reveal">
-        <img class="card__img" src="${p.image}" alt="" loading="lazy" decoding="async">
+        <img class="card__img" src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async">
       </span><span class="card__shade"></span></span>
       <span class="card__info">
         <span class="card__bar"></span>
-        <span class="mask"><span class="card__title">${p.title}</span></span>
-        <span class="mask"><span class="card__meta">${p.tags}, ${p.year}</span></span>
+        <span class="mask"><span class="card__title">${escapeHTML(p.title)}</span></span>
+        <span class="mask"><span class="card__meta">${escapeHTML(p.tags)}, ${escapeHTML(p.year)}</span></span>
       </span>
       <span class="card__arrow">${arrowSVG}</span>
     </a>`).join('');
@@ -45,13 +47,13 @@
   const rowsHTML = others.map((o, i) => {
     const tag = o.url ? 'a' : 'div';
     const external = /^https?:\/\//i.test(o.url || '');   // live site → new tab, no page transition
-    const href = o.url ? ` href="${o.url}"${external ? ' target="_blank" rel="noopener"' : ''}` : '';
+    const href = o.url ? ` href="${escapeHTML(o.url)}"${external ? ' target="_blank" rel="noopener"' : ''}` : '';
     // each comma item stays on one line, so a wrap never splits "Non-profit" or "AI & Software"
-    const services = String(o.services || '').split(/,\s*/).map((s) => `<span class="nw">${s}</span>`).join(', ');
+    const services = String(o.services || '').split(/,\s*/).map((s) => `<span class="nw">${escapeHTML(s)}</span>`).join(', ');
     return `
     <${tag} class="orow others__grid" data-i="${i}"${href}>
-      <span class="orow__cell c1"><span class="mask"><span class="r"><span class="n">${o.name}</span></span></span></span>
-      <span class="orow__cell c2"><span class="mask"><span class="r"><span class="n">${o.contribution}</span></span></span></span>
+      <span class="orow__cell c1"><span class="mask"><span class="r"><span class="n">${escapeHTML(o.name)}</span></span></span></span>
+      <span class="orow__cell c2"><span class="mask"><span class="r"><span class="n">${escapeHTML(o.contribution)}</span></span></span></span>
       <span class="orow__cell c3"></span>
       <span class="orow__cell c4"><span class="mask"><span class="r"><span class="n">${services}</span></span></span></span>
     </${tag}>`;
@@ -60,7 +62,7 @@
   const rows = [...list.querySelectorAll('.orow')];
 
   // eager on purpose: a lazy image inside a hidden layer would rise in empty on first hover
-  preview.innerHTML = others.map((o) => `<div class="others__item"><img src="${o.image}" alt="" decoding="async" fetchpriority="low"></div>`).join('');
+  preview.innerHTML = others.map((o) => `<div class="others__item"><img src="${escapeHTML(o.image)}" alt="" decoding="async" fetchpriority="low"></div>`).join('');
   const items = [...preview.children];
 
   /* ---------- Other projects: interaction (desktop pointer only) ---------- */

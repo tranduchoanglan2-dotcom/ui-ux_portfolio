@@ -17,6 +17,8 @@
 (() => {
   const { gsap, Cursor, Transition, u } = window.DP;
   const DP = window.DP;
+  const escapeHTML = value => String(value ?? '').replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const projects = (window.PROJECTS || []).filter((p) => p.home !== false);
 
   const CONFIG = {
@@ -52,17 +54,17 @@
   track.innerHTML = projects.map((p, i) => `
     <li class="gallery__item" data-index="${i}">
       <a class="gallery__link" href="project.html?p=${encodeURIComponent(p.id)}"
-         aria-label="${p.title} - ${p.tags}, ${p.year}">
+         aria-label="${escapeHTML(p.title)} - ${escapeHTML(p.tags)}, ${escapeHTML(p.year)}">
         <div class="gallery__media">
-          <img class="gallery__img" src="${p.image}" alt="" draggable="false" decoding="async">
+          <img class="gallery__img" src="${escapeHTML(p.image)}" alt="" draggable="false" decoding="async">
           <span class="gallery__shade"></span>
         </div>
       </a>
       <div class="gallery__caption" aria-hidden="true">
         <span class="gallery__bar"></span>
         <span class="gallery__text">
-          <span class="mask"><span class="gallery__title">${p.title}</span></span>
-          <span class="mask"><span class="gallery__meta">${p.tags}, ${p.year}</span></span>
+          <span class="mask"><span class="gallery__title">${escapeHTML(p.title)}</span></span>
+          <span class="mask"><span class="gallery__meta">${escapeHTML(p.tags)}, ${escapeHTML(p.year)}</span></span>
         </span>
       </div>
     </li>`).join('');

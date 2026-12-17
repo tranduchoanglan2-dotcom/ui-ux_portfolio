@@ -210,6 +210,7 @@
     'Hover to browse projects': 'Rê chuột để xem dự án'
   };
 
+  Object.assign(VI, window.PROFILE_VI || {});
   const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
   const t = (s) => {
     if (lang !== 'vi' || s == null) return s;
@@ -220,9 +221,9 @@
   /* ---------- data.js ---------- */
   if (lang === 'vi') {
     (window.PROJECTS || []).forEach((p) => {
-      ['tags', 'lead', 'role', 'timeline', 'platform', 'team'].forEach((f) => { if (p[f]) p[f] = t(p[f]); });
+      ['tags', 'lead', 'role', 'timeline', 'platform', 'team'].forEach((f) => { if (p[f]) p[f] = p[f + 'Vi'] || t(p[f]); });
     });
-    (window.OTHER_PROJECTS || []).forEach((o) => { o.contribution = t(o.contribution); o.services = t(o.services); });
+    (window.OTHER_PROJECTS || []).forEach((o) => { o.contribution = o.contributionVi || t(o.contribution); o.services = o.servicesVi || t(o.services); });
   }
 
   /* ---------- Static page (called by core.js) ---------- */

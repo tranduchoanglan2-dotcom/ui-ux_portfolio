@@ -21,7 +21,7 @@
   const { gsap, Cursor } = DP;
   const html = document.documentElement;
   const HASH = '#lets-talk';
-  const EMAIL = 'hello@dylantran.me';
+  const EMAIL = window.CONTACT?.email || 'hello@dylantran.me';
   const TZ = 'Asia/Ho_Chi_Minh';
   const T = (s) => (window.I18N ? window.I18N.t(s) : s);
   const SHEET_COLORS = ['#B3A4DA', '#CDC1EC', '#EDE9E2'];
@@ -120,9 +120,9 @@
               <dt class="lt-row__label">${T('Channels')}</dt>
               <dd class="lt-row__value">
                 <ul class="lt-links">
-                  <li><a href="#" target="_blank" rel="noopener" data-hl><span class="hl">LinkedIn ↗</span></a></li>
-                  <li><a href="#" target="_blank" rel="noopener" data-hl><span class="hl">Behance ↗</span></a></li>
-                  <li><a href="#" target="_blank" rel="noopener" data-hl><span class="hl">Dribbble ↗</span></a></li>
+                  <li><a href="${window.CONTACT?.linkedin || '#'}" target="_blank" rel="noopener" data-hl><span class="hl">LinkedIn ↗</span></a></li>
+                  <li><a href="${window.CONTACT?.behance || '#'}" target="_blank" rel="noopener" data-hl><span class="hl">Behance ↗</span></a></li>
+                  <li><a href="${window.CONTACT?.dribbble || '#'}" target="_blank" rel="noopener" data-hl><span class="hl">Dribbble ↗</span></a></li>
                 </ul>
               </dd>
             </div>${CONFIG.clock ? clockRow() : ''}

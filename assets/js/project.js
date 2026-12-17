@@ -70,7 +70,10 @@
 
   /* ---------- Case study (Figma) or placeholder template ---------- */
   const cs = window.CASE_STUDIES;
-  const study = CONFIG.caseStudy && cs && cs.studies && cs.studies[p.id];
+  const custom = p.gallery?.length ? {
+    slices: p.gallery.map((src, i) => ({ src, bg: '#ffffff', alt: p.title + ' ' + (i + 1) }))
+  } : null;
+  const study = CONFIG.caseStudy && (custom || (cs?.studies && Object.hasOwn(cs.studies, p.id) && cs.studies[p.id]));
   const template = document.querySelector('.p-template');
   let slices = [];
   if (study && caseEl) {
@@ -78,7 +81,7 @@
     const dir = `assets/case/${p.id}/`;
     const set = (n, ext) => cs.widths.map((w) => `${dir}${n}-${w}.${ext} ${w}w`).join(', ');
     const sizes = sizesAttr();
-    const fallbackW = cs.widths.includes(1440) ? 1440 : cs.widths[0];
+    const fallbackW = custom ? null : cs.widths.includes(1440) ? 1440 : cs.widths[0];
     const frag = document.createDocumentFragment();
     study.slices.forEach((s, i) => {
       const n = String(i + 1).padStart(2, '0');
@@ -86,7 +89,13 @@
       fig.className = 'p-slice';
       fig.style.setProperty('--bg', s.bg);
       fig.dataset.dark = luminance(s.bg) < 0.2 ? '1' : '';
-      fig.innerHTML = `<picture><source type="image/avif" srcset="${set(n, 'avif')}" sizes="${sizes}">`
+      if (s.src) {
+        const img = new Image();
+        img.loading = i ? 'lazy' : 'eager';
+        img.src = s.src;
+        img.addEventListener('load', () => window.ScrollTrigger?.refresh());
+        fig.appendChild(img);
+      } else fig.innerHTML = `<picture><source type="image/avif" srcset="${set(n, 'avif')}" sizes="${sizes}">`
         + `<img src="${dir}${n}-${fallbackW}.webp" srcset="${set(n, 'webp')}" sizes="${sizes}" `
         + `width="${study.w}" height="${s.h}" loading="lazy" decoding="async" alt=""></picture>`;
       fig.querySelector('img').alt = s.alt;   // property, so quotes in the copy need no escaping
