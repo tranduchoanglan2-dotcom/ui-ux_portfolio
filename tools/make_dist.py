@@ -1,10 +1,11 @@
-"""Copy the files the site serves into dist/, for a manual Netlify deploy.
+"""Copy the files the site serves into dist/.
 
-Drag dist/ onto the project's Deploys page:
+GitHub Pages runs this on every push to main (.github/workflows/pages.yml) and publishes
+dist/ at https://dylantran.me. Manual Netlify deploy (backup): drag dist/ onto
 https://app.netlify.com/projects/dylan-tran-portfolio/deploys
 
 Leaves out docs/, tools/, CLAUDE.md, README.md and .claude/ (notes, not site).
-Run it again after every change, then drag the new dist/.
+For a manual deploy, run it again after every change, then drag the new dist/.
 
 Usage:  python tools/make_dist.py
 """
@@ -24,4 +25,4 @@ shutil.copytree(ROOT / 'assets', DIST / 'assets')
 
 files = [p for p in DIST.rglob('*') if p.is_file()]
 size = sum(p.stat().st_size for p in files) / 1048576
-print(f'dist/: {len(files)} files, {size:.1f} MB -> drag it onto the Netlify Deploys page')
+print(f'dist/: {len(files)} files, {size:.1f} MB')
