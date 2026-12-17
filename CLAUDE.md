@@ -33,8 +33,9 @@ vì sao code đang như vậy.
   vào https://app.netlify.com/projects/dylan-tran-portfolio/deploys. Connector Netlify upload
   zip một lần nên hỏng với site ~50MB (lỗi 500) — đừng thử lại cách đó.
 - **Domain**: https://dylantran.me (www → chuyển về tên miền gốc), DNS ở Cloudflare. 17/12 chuyển từ
-  Netlify sang GitHub Pages: tên miền đã gắn ở repo Settings › Pages; DNS đúng là A `@` →
-  185.199.108/109/110/111.153 và CNAME `www` → `tranduchoanglan2-dotcom.github.io`, chế độ DNS only
+  Netlify sang GitHub Pages: tên miền đã gắn ở repo Settings › Pages; DNS đúng là CNAME `@` và `www`
+  → `tranduchoanglan2-dotcom.github.io` (Cloudflare tự flatten ở `@`; 4 bản ghi A 185.199.108–111.153
+  cũng được), chế độ DNS only
   (`nslookup dylantran.me` ra 185.199.x.153 là đã trỏ về GitHub). Email trên site: `hello@dylantran.me`
   (HTML các trang + `connect.js`), Cloudflare Email Routing chuyển tiếp về hộp thư riêng của Dylan.
 - **Git**: https://github.com/tranduchoanglan2-dotcom/ui-ux_portfolio (**public**, nhánh `main`).

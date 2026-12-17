@@ -397,9 +397,10 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   CNAME). Site không dùng tính năng riêng của Netlify (không `_headers`/`_redirects`), link nội bộ đều
   tương đối nên chạy được cả dưới `…github.io/ui-ux_portfolio/`; đã thử trong Chrome trước khi gắn
   tên miền: không lỗi console, ảnh đủ, case study bản 16/12.
-  DNS cũ (Netlify): A `@` 52.74.6.109 + 13.215.239.219, AAAA 2406:da18:b3d:e201::258, CNAME `www` →
-  `dylan-tran-portfolio.netlify.app`. Thay bằng A `@` 185.199.108/109/110/111.153 và CNAME `www` →
-  `tranduchoanglan2-dotcom.github.io`, DNS only (để GitHub cấp chứng chỉ). Giữ nguyên MX/TXT (email).
+  DNS cũ (Netlify): CNAME `@` và `www` → `dylan-tran-portfolio.netlify.app` (Cloudflare flatten `@`
+  thành IP Netlify 52.74.6.109, 13.215.239.219). Cách chuyển: sửa nội dung cả hai CNAME thành
+  `tranduchoanglan2-dotcom.github.io`, DNS only (để GitHub cấp chứng chỉ); không cần xoá bản ghi nào.
+  Giữ nguyên MX ×3 và TXT (SPF, DKIM `cf2024-1._domainkey`, DMARC) — đó là Email Routing.
 
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
