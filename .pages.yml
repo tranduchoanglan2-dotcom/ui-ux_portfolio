@@ -1,0 +1,248 @@
+media:
+  input: "assets/img"
+  output: "/assets/img"
+content:
+  - name: profile
+    label: "Trang chủ, giới thiệu và liên hệ"
+    path: "profile.json"
+    type: "file"
+    fields:
+      - name: headline
+        label: "Tiêu đề trang chủ (EN)"
+        type: "text"
+        required: true
+      - name: headlineVi
+        label: "Tiêu đề trang chủ (VI)"
+        type: "text"
+      - name: location
+        label: "Địa điểm (EN)"
+        type: "string"
+        required: true
+      - name: locationVi
+        label: "Địa điểm (VI)"
+        type: "string"
+      - name: bio
+        label: "Giới thiệu (EN)"
+        type: "text"
+        required: true
+      - name: bioVi
+        label: "Giới thiệu (VI)"
+        type: "text"
+      - name: availability
+        label: "Công việc mong muốn, trước địa chỉ email (EN)"
+        type: "text"
+        required: true
+      - name: availabilityVi
+        label: "Công việc mong muốn, trước địa chỉ email (VI)"
+        type: "text"
+      - name: email
+        label: "Email liên hệ"
+        type: "string"
+        required: true
+      - name: linkedin
+        label: "Linkedin"
+        type: "string"
+        pattern: "^https?://[^\\s]+$"
+      - name: behance
+        label: "Behance"
+        type: "string"
+        pattern: "^https?://[^\\s]+$"
+      - name: dribbble
+        label: "Dribbble"
+        type: "string"
+        pattern: "^https?://[^\\s]+$"
+  - name: resume
+    label: "Kinh nghiệm và kỹ năng"
+    path: "resume.json"
+    type: "file"
+    fields:
+      - name: experience
+        label: "Kinh nghiệm"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {company}"
+        fields:
+          - name: company
+            label: "Công ty"
+            type: "string"
+            required: true
+          - name: dates
+            label: "Thời gian"
+            type: "string"
+            required: true
+          - name: roles
+            label: "Chức danh"
+            type: "string"
+            required: true
+            list: true
+      - name: certificates
+        label: "Chứng chỉ"
+        type: "string"
+        required: true
+        list: true
+      - name: product
+        label: "Product (EN)"
+        type: "text"
+        required: true
+      - name: productVi
+        label: "Product (VI)"
+        type: "text"
+      - name: ui
+        label: "UI (EN)"
+        type: "text"
+        required: true
+      - name: uiVi
+        label: "UI (VI)"
+        type: "text"
+      - name: design
+        label: "Design (EN)"
+        type: "text"
+        required: true
+      - name: designVi
+        label: "Design (VI)"
+        type: "text"
+      - name: motion
+        label: "Motion (EN)"
+        type: "text"
+        required: true
+      - name: motionVi
+        label: "Motion (VI)"
+        type: "text"
+      - name: code
+        label: "Code (EN)"
+        type: "text"
+        required: true
+      - name: codeVi
+        label: "Code (VI)"
+        type: "text"
+  - name: projects
+    label: "Dự án và case study"
+    path: "projects.json"
+    type: "file"
+    fields:
+      - name: projects
+        label: "Kéo để sắp xếp. Giữ ít nhất một dự án trên trang chủ và một trên Works."
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: "Tên dự án"
+            type: "string"
+            required: true
+          - name: id
+            label: "Mã URL duy nhất, giữ nguyên với dự án cũ"
+            type: "string"
+            required: true
+            pattern: "^[a-z0-9-]+$"
+          - name: home
+            label: "Hiện trên trang chủ"
+            type: "boolean"
+            default: true
+          - name: featured
+            label: "Hiện trên Works"
+            type: "boolean"
+            default: true
+          - name: image
+            label: "Ảnh bìa (331 × 243)"
+            type: "image"
+            required: true
+          - name: color
+            label: "Màu nền ảnh bìa"
+            type: "string"
+            required: true
+            pattern: "^#[0-9A-Fa-f]{6}$"
+            default: "#FFFFFF"
+          - name: year
+            label: "Năm"
+            type: "string"
+            required: true
+          - name: tags
+            label: "Lĩnh vực (EN)"
+            type: "string"
+            required: true
+          - name: tagsVi
+            label: "Lĩnh vực (VI)"
+            type: "string"
+          - name: gallery
+            label: "Ảnh case study từ trên xuống. Để trống để dùng bản gốc hoặc mẫu mặc định."
+            type: "image"
+            list: true
+          - name: lead
+            label: "Mô tả ngắn (EN)"
+            type: "text"
+            required: true
+          - name: leadVi
+            label: "Mô tả ngắn (VI)"
+            type: "text"
+          - name: role
+            label: "Vai trò (EN)"
+            type: "string"
+            required: true
+          - name: roleVi
+            label: "Vai trò (VI)"
+            type: "string"
+          - name: timeline
+            label: "Thời lượng (EN)"
+            type: "string"
+            required: true
+          - name: timelineVi
+            label: "Thời lượng (VI)"
+            type: "string"
+          - name: platform
+            label: "Nền tảng (EN)"
+            type: "string"
+            required: true
+          - name: platformVi
+            label: "Nền tảng (VI)"
+            type: "string"
+          - name: team
+            label: "Đội ngũ (EN)"
+            type: "string"
+            required: true
+          - name: teamVi
+            label: "Đội ngũ (VI)"
+            type: "string"
+  - name: other
+    label: "Dự án khác"
+    path: "other.json"
+    type: "file"
+    fields:
+      - name: others
+        label: "Danh sách trên Works"
+        type: "object"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {name}"
+        fields:
+          - name: name
+            label: "Tên"
+            type: "string"
+            required: true
+          - name: image
+            label: "Ảnh xem trước"
+            type: "image"
+            required: true
+          - name: url
+            label: "Liên kết website"
+            type: "string"
+            pattern: "^https?://[^\\s]+$"
+          - name: contribution
+            label: "Hình thức (EN)"
+            type: "string"
+            required: true
+          - name: contributionVi
+            label: "Hình thức (VI)"
+            type: "string"
+          - name: services
+            label: "Dịch vụ (EN)"
+            type: "string"
+            required: true
+          - name: servicesVi
+            label: "Dịch vụ (VI)"
+            type: "string"

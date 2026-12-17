@@ -1,0 +1,49 @@
+{
+  "experience": [
+    {
+      "company": "SAYU. Studio",
+      "dates": "Nov 2025 – Present",
+      "roles": [
+        "UI/UX Designer",
+        "Webflow Developer"
+      ]
+    },
+    {
+      "company": "Tomotek JSC",
+      "dates": "Mar 2026 – Oct 2026",
+      "roles": [
+        "Product Designer"
+      ]
+    },
+    {
+      "company": "ATO Online",
+      "dates": "Jan 2024 – Feb 2026",
+      "roles": [
+        "UI/UX Designer"
+      ]
+    },
+    {
+      "company": "Hyra Holdings",
+      "dates": "Nov 2022 – Feb 2023",
+      "roles": [
+        "UI/UX Designer"
+      ]
+    }
+  ],
+  "certificates": [
+    "Google UX Design Certificate (Coursera)",
+    "Bachelor’s Degree in Digital Art Design (FPT University)",
+    "UI / UX Design Specialization (University of California)",
+    "UI Motion Foundation Course (Trong’s UI Motion)"
+  ],
+  "product": "User research, journey maps, information architecture, user flows, usability testing",
+  "ui": "Mobile and web UI, design systems, motion and prototyping",
+  "design": "Figma, Adobe XD, Photoshop, Illustrator, Unicorn studio",
+  "motion": "Adobe After Effects, Rive, Premiere, Figma Motion",
+  "code": "Figma, HTML, CSS, JavaScript, Webflow",
+  "productVi": "Nghiên cứu người dùng, journey map, kiến trúc thông tin, user flow, kiểm thử khả dụng",
+  "uiVi": "UI mobile và web, design system, motion và prototype",
+  "designVi": "",
+  "motionVi": "",
+  "codeVi": ""
+}
