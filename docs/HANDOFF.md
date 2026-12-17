@@ -405,7 +405,9 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   được gắn trước khi DNS đổi): gỡ custom domain rồi gắn lại (API `PUT …/pages` `cname=null` →
   `cname=dylantran.me`) thì vài giây sau có chứng chỉ cho cả `dylantran.me` lẫn `www`. Sau đó bật
   `https_enforced`. Đã thử https://dylantran.me trong Chrome: Works, About (avatar Tiles), `/about`
-  không đuôi đều chạy, không lỗi console.
+  không đuôi đều chạy, không lỗi console. Cuối cùng gỡ `dylantran.me` khỏi project Netlify (trang
+  Domain management, gỡ tên miền chính thì `www` đi theo); Netlify chỉ còn
+  `dylan-tran-portfolio.netlify.app`, vẫn chạy bản kéo thả cũ làm dự phòng.
 
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
