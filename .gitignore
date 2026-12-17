@@ -1,0 +1,14 @@
+# Sinh ra bởi tools/make_dist.py (bản để kéo thả lên Netlify) - không sửa tay, không commit
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Cài đặt riêng từng máy
+.claude/settings.local.json
+
+# Rác hệ điều hành
+Thumbs.db
+desktop.ini
+.DS_Store

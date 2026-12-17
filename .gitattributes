@@ -1,0 +1,2 @@
+# Mọi file chữ trong dự án dùng xuống dòng LF (kể cả trên Windows)
+* text=auto eol=lf

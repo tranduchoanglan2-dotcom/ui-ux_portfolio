@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project - Dylan Portfolio</title>
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#F8F6F4">
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      try {
+        var s = window.sessionStorage;
+        // version switch: ?fx=pixel turns the Pixel experiment on for this tab, ?fx=original turns it off
+        var fx = new URLSearchParams(window.location.search).get('fx');
+        if (fx === 'pixel') s.setItem('dp:fx', 'pixel'); else if (fx === 'original') s.removeItem('dp:fx');
+        if (s.getItem('dp:fx') === 'pixel') { d.classList.add('fx-pixel'); var pc = s.getItem('dp:pxcolor'); if (pc) d.style.setProperty('--px-page', pc); }
+        if (s.getItem('dp:shared')) d.classList.add('is-shared');
+        else if (!s.getItem('dp:visited')) d.classList.add('is-intro');
+        else { d.classList.add('is-return'); if (s.getItem('dp:pt') && !d.classList.contains('fx-pixel')) d.classList.add('pt-in'); }   // arrived under the Let's talk-style sheets
+      } catch (e) { d.classList.add('is-intro'); }
+      setTimeout(function () { if (!d.classList.contains('is-ready')) d.classList.add('intro-failsafe'); }, 6000);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+  </script>
+  <script>
+    /* Font preloads only over http(s) - file:// blocks crossorigin preloads */
+    if (location.protocol.indexOf('http') === 0) {
+      ['800', '600'].forEach(function (w) {
+        var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+        l.href = 'assets/fonts/manrope-latin-' + w + '-normal.woff2'; document.head.appendChild(l);
+      });
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>  <!-- EN / VI (experiment, panel G › Language) -->
+  <script>
+    /* Resolve the project early so its hero image starts loading immediately */
+    (function () {
+      var list = window.PROJECTS || [];
+      var id = new URLSearchParams(window.location.search).get('p');
+      var p = list.filter(function (x) { return x.id === id; })[0] || list[0];
+      window.__PROJECT = p;
+      if (!p) return;
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = p.image;
+      document.head.appendChild(l);
+      document.documentElement.style.setProperty('--hero-bg', p.color);
+      document.title = p.title + ' - Dylan Portfolio';
+    })();
+  </script>
+</head>
+<body data-page="project">
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="logo__mark"></span>
+        <span class="mask"><span>Dylan Portfolio</span></span>
+      </div>
+      <div class="preloader__bottom">
+        <span class="mask preloader__role"><span>UI/UX - Product Designer</span></span>
+        <span class="mask preloader__count"><span class="preloader__num">000</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__text"></span></div>
+
+  <header class="header" data-intro>
+    <a class="logo" href="index.html" aria-label="Dylan Portfolio - home">
+      <span class="logo__mark"></span>
+      <span class="mask"><span class="logo__word">Dyl<span class="logo__a">a<span class="logo__bar"></span></span>n Portfolio</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="btn" style="--w:107" href="works.html"><span class="btn__roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+      <a class="btn" style="--w:118" href="#cv"><span class="btn__roll"><span>My CV</span><span aria-hidden="true">My CV</span></span></a>
+      <a class="btn" style="--w:112" href="about.html"><span class="btn__roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+      <a class="btn btn--dark" style="--w:119" href="mailto:hello@dylantran.me" data-connect><span class="btn__roll"><span>Let’s talk</span><span aria-hidden="true">Let’s talk</span></span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav class="menu__links" aria-label="Mobile">
+      <span class="mask"><a class="menu__link" href="works.html">Works</a></span>
+      <span class="mask"><a class="menu__link" href="#cv">My CV</a></span>
+      <span class="mask"><a class="menu__link" href="about.html">About</a></span>
+      <span class="mask"><a class="menu__link" href="mailto:hello@dylantran.me" data-connect>Let’s talk</a></span>
+    </nav>
+    <p class="menu__foot">Independent UI/UX - Product Designer</p>
+  </div>
+
+  <main class="project">
+    <!-- Hero: same geometry as the end of the homepage expand transition -->
+    <section class="p-hero">
+      <div class="p-hero__media"><img id="p-hero-img" alt=""></div>
+      <script>
+        (function () { var p = window.__PROJECT; if (p) { var i = document.getElementById('p-hero-img'); i.src = p.image; i.alt = p.title + ' cover'; } })();
+      </script>
+      <span class="p-hero__shade"></span>
+      <div class="p-hero__caption" data-intro>
+        <div>
+          <span class="p-hero__bar"></span>
+          <h1 class="p-hero__title" data-field="title">Project</h1>
+        </div>
+        <div class="p-hero__meta">
+          <span class="mask"><span data-field="tags">Tags</span></span>
+          <span class="mask"><span data-field="year">Year</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div data-intro>
+      <!-- Case study from Figma, rendered by project.js from assets/js/case-studies.js
+           (stacked responsive image slices). Projects without one keep .p-template below. -->
+      <div class="p-case" id="p-case" hidden></div>
+
+      <div class="p-template">
+      <section class="p-section p-grid">
+        <p class="p-label">Overview</p>
+        <p class="p-lead" data-reveal="lines" data-field="lead">Project summary.</p>
+        <dl class="p-facts">
+          <div class="p-fact" data-reveal="fade"><dt>Role</dt><dd data-field="role">-</dd></div>
+          <div class="p-fact" data-reveal="fade"><dt>Timeline</dt><dd data-field="timeline">-</dd></div>
+          <div class="p-fact" data-reveal="fade"><dt>Platform</dt><dd data-field="platform">-</dd></div>
+          <div class="p-fact" data-reveal="fade"><dt>Team</dt><dd data-field="team">-</dd></div>
+        </dl>
+      </section>
+
+      <section class="p-section">
+        <figure class="p-media p-media--wide" data-reveal="media" style="margin:0">
+          <img data-field-src="image" alt="">
+          <figcaption class="p-media-label">Placeholder - key screen</figcaption>
+        </figure>
+      </section>
+
+      <section class="p-section p-grid">
+        <p class="p-label">Challenge &amp; approach</p>
+        <div class="p-cols">
+          <div class="p-col" data-reveal="fade">
+            <h3>The challenge</h3>
+            <p>Placeholder copy. Describe the problem, who it hurt and why it mattered to the business. Keep it to two or three sentences - the visuals carry the rest.</p>
+          </div>
+          <div class="p-col" data-reveal="fade">
+            <h3>The approach</h3>
+            <p>Placeholder copy. Research, the key insight, and the design decisions that followed. Mention the one constraint that shaped everything.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="p-section">
+        <div class="p-media-row">
+          <figure class="p-media p-media--half" data-reveal="media" style="margin:0">
+            <img data-field-src="image" alt="" style="object-position: 20% 50%">
+            <figcaption class="p-media-label">Placeholder - flow</figcaption>
+          </figure>
+          <figure class="p-media p-media--half" data-reveal="media" style="margin:0">
+            <img data-field-src="image" alt="" style="object-position: 80% 50%">
+            <figcaption class="p-media-label">Placeholder - detail</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="p-section p-grid">
+        <p class="p-label">Outcome</p>
+        <p class="p-lead" data-reveal="lines">Placeholder results: +32% conversion, −40% support tickets and a 4.8★ store rating within three months of launch.</p>
+      </section>
+      </div>
+
+      <a class="p-next" data-cursor="view" href="project.html">
+        <span class="p-next__label">Next project</span>
+        <span class="mask"><span class="p-next__title" data-field="nextTitle">Next</span></span>
+        <span class="p-next__thumb" aria-hidden="true"><img data-field-src="nextImage" alt=""></span>
+      </a>
+
+      <footer class="footer">
+        <p class="footer__big">Let’s build something<br>calm &amp; useful - <a href="mailto:hello@dylantran.me" data-connect>say hello</a></p>
+        <div class="footer__row">
+          <span>© 2026 Dylan</span>
+          <span><a href="#">LinkedIn</a> · <a href="#">Behance</a> · <a href="#">Dribbble</a></span>
+          <a href="works.html">Back to works</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/CustomEase.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/tuner.js"></script>  <!-- press G: live tuning panel; remove to ship without it -->
+  <script src="assets/js/pixel.js"></script>  <!-- Pixel version (?fx=pixel) -->
+  <script src="assets/js/connect.js"></script>  <!-- "Let’s talk" panel -->
+  <script src="assets/js/case-studies.js"></script>  <!-- generated by tools/slice_case_study.py -->
+  <script src="assets/js/project.js"></script>
+</body>
+</html>

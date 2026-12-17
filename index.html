@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylan - UI/UX Product Designer</title>
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description" content="Dylan - product designer in Hanoi, Vietnam with 3+ years of experience turning complex workflows into calm, everyday tools.">
+  <meta name="theme-color" content="#F8F6F4">
+  <script>
+    /* Decide the intro before first paint: preloader on first visit of the session */
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      try {
+        var s = window.sessionStorage;
+        // version switch: ?fx=pixel turns the Pixel experiment on for this tab, ?fx=original turns it off
+        var fx = new URLSearchParams(window.location.search).get('fx');
+        if (fx === 'pixel') s.setItem('dp:fx', 'pixel'); else if (fx === 'original') s.removeItem('dp:fx');
+        if (s.getItem('dp:fx') === 'pixel') { d.classList.add('fx-pixel'); var pc = s.getItem('dp:pxcolor'); if (pc) d.style.setProperty('--px-page', pc); }
+        if (s.getItem('dp:shared')) d.classList.add('is-shared');
+        else if (!s.getItem('dp:visited')) d.classList.add('is-intro');
+        else { d.classList.add('is-return'); if (s.getItem('dp:pt') && !d.classList.contains('fx-pixel')) d.classList.add('pt-in'); }   // arrived under the Let's talk-style sheets
+      } catch (e) { d.classList.add('is-intro'); }
+      setTimeout(function () { if (!d.classList.contains('is-ready')) d.classList.add('intro-failsafe'); }, 6000);
+    })();
+  </script>
+  <script>
+    /* Font preloads only over http(s) - file:// blocks crossorigin preloads */
+    if (location.protocol.indexOf('http') === 0) {
+      ['800', '600'].forEach(function (w) {
+        var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+        l.href = 'assets/fonts/manrope-latin-' + w + '-normal.woff2'; document.head.appendChild(l);
+      });
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- Preloader (first visit of the session) -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="logo__mark"></span>
+        <span class="mask"><span>Dylan Portfolio</span></span>
+      </div>
+      <div class="preloader__bottom">
+        <span class="mask preloader__role"><span>UI/UX - Product Designer</span></span>
+        <span class="mask preloader__count"><span class="preloader__num">000</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__text"></span></div>
+
+  <header class="header" data-intro>
+    <a class="logo" href="index.html" aria-label="Dylan Portfolio - home">
+      <span class="logo__mark"></span>
+      <span class="mask"><span class="logo__word">Dyl<span class="logo__a">a<span class="logo__bar"></span></span>n Portfolio</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="btn" style="--w:107" href="works.html"><span class="btn__roll"><span>Works</span><span aria-hidden="true">Works</span></span></a>
+      <a class="btn" style="--w:118" href="#cv"><span class="btn__roll"><span>My CV</span><span aria-hidden="true">My CV</span></span></a>
+      <a class="btn" style="--w:112" href="about.html"><span class="btn__roll"><span>About</span><span aria-hidden="true">About</span></span></a>
+      <a class="btn btn--dark" style="--w:119" href="mailto:hello@dylantran.me" data-connect><span class="btn__roll"><span>Let’s talk</span><span aria-hidden="true">Let’s talk</span></span></a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu">
+    <nav class="menu__links" aria-label="Mobile">
+      <span class="mask"><a class="menu__link" href="works.html">Works</a></span>
+      <span class="mask"><a class="menu__link" href="#cv">My CV</a></span>
+      <span class="mask"><a class="menu__link" href="about.html">About</a></span>
+      <span class="mask"><a class="menu__link" href="mailto:hello@dylantran.me" data-connect>Let’s talk</a></span>
+    </nav>
+    <p class="menu__foot">Independent UI/UX - Product Designer</p>
+  </div>
+
+  <main class="home" data-intro>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">
+        <span class="eyebrow__dot"></span>
+        <span class="mask"><span>Hanoi, Vietnam</span></span>
+      </p>
+
+      <h1 class="hero__title" id="hero-title">3+ years exp product designer turning complex workflows into calm, everyday tools.</h1>
+
+      <!-- Avatar: pixel art → real photo on hover (avatar.js; Figma section 3340:63972).
+           The earlier photo (assets/img/avatar.jpg, Figma 3265:50777) works as a plain
+           <img class="avatar__img"> without data-avatar-reveal; the old placeholder
+           shapes (.avatar__head / .avatar__body) still work if the imgs are removed. -->
+      <div class="avatar" data-avatar-reveal>
+        <div class="avatar__inner">
+          <img class="avatar__img avatar__px" src="assets/img/avatar-pixel.webp" alt="Portrait of Dylan" width="480" height="480" decoding="async" draggable="false">
+          <div class="avatar__reveal">
+            <img class="avatar__real" src="assets/img/avatar-real.webp" alt="" aria-hidden="true" width="576" height="576" decoding="async" draggable="false">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="works" aria-label="Selected works">
+      <div class="gallery__rail">
+        <ul class="gallery__track"><!-- rendered from assets/js/data.js --></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/CustomEase.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>  <!-- EN / VI (experiment, panel G › Language) -->
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/tuner.js"></script>  <!-- press G: live tuning panel; remove to ship without it -->
+  <script src="assets/js/pixel.js"></script>  <!-- Pixel version (?fx=pixel) -->
+  <script src="assets/js/connect.js"></script>  <!-- "Let’s talk" panel -->
+  <script src="assets/js/avatar.js"></script>  <!-- avatar: pixel art → photo on hover -->
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

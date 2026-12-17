@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylan Portfolio - Pixel version</title>
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <script>
+    /* Entry point for the Pixel experiment: switches this tab to the pixel
+       version and opens the homepage. index.html?fx=original switches back. */
+    try { sessionStorage.setItem('dp:fx', 'pixel'); } catch (e) {}
+    window.location.replace('index.html?fx=pixel');
+  </script>
+</head>
+<body style="background:#111;color:#F8F6F4;font:600 14px/1.4 system-ui,sans-serif;padding:24px">
+  <a href="index.html?fx=pixel" style="color:#B3A4DA">Open the Pixel version →</a>
+</body>
+</html>
