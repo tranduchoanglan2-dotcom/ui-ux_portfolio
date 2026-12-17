@@ -154,8 +154,8 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
 - Case study chỉ có bản 1920 trong Figma: trên điện thoại chữ trong ảnh rất nhỏ.
 - Chữ lớn trang About là Manrope 700 nhưng chỉ có file 600/800 → đang hiển thị bằng 800.
   Thêm `manrope-*-700-normal.woff2` + `@font-face` là khớp Figma.
-- Chuyển sang GitHub Pages (17/12): khi DNS đã trỏ về GitHub và có chứng chỉ, bật Enforce HTTPS
-  (repo Settings › Pages) rồi gỡ tên miền khỏi project Netlify.
+- Gỡ tên miền `dylantran.me` khỏi project Netlify (site đã chạy trên GitHub Pages từ 17/12, có https,
+  Enforce HTTPS bật). Bản `dylan-tran-portfolio.netlify.app` giữ làm dự phòng.
 - Thử nghiệm đang bật mặc định, tắt được: khung ảnh Other projects chạy theo chuột
   (`works.js` → `followMouse`), kiểu Mask cho ảnh Other projects (`revealStyle`), nút EN/VI
   (G › Language), thanh cuộn overlay (G › Site), pill gợi ý homepage (G › Home · slider).

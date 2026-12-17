@@ -401,6 +401,11 @@ Người dùng sửa section Projects `3221:59684` rồi yêu cầu cập nhật
   thành IP Netlify 52.74.6.109, 13.215.239.219). Cách chuyển: sửa nội dung cả hai CNAME thành
   `tranduchoanglan2-dotcom.github.io`, DNS only (để GitHub cấp chứng chỉ); không cần xoá bản ghi nào.
   Giữ nguyên MX ×3 và TXT (SPF, DKIM `cf2024-1._domainkey`, DMARC) — đó là Email Routing.
+  Người dùng sửa DNS 17/12, DNS trỏ về GitHub ngay. Chứng chỉ https **không tự cấp** (vì tên miền
+  được gắn trước khi DNS đổi): gỡ custom domain rồi gắn lại (API `PUT …/pages` `cname=null` →
+  `cname=dylantran.me`) thì vài giây sau có chứng chỉ cho cả `dylantran.me` lẫn `www`. Sau đó bật
+  `https_enforced`. Đã thử https://dylantran.me trong Chrome: Works, About (avatar Tiles), `/about`
+  không đuôi đều chạy, không lỗi console.
 
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
