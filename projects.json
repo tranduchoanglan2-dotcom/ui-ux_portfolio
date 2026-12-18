@@ -19,6 +19,27 @@
       "team": "1 PM · 5 Eng"
     },
     {
+      "title": "Mass&Matter",
+      "id": "massmatter",
+      "home": true,
+      "featured": true,
+      "image": "/assets/img/Frame 2147260608.png",
+      "color": "#FFFFFF",
+      "year": "2024",
+      "tags": "Ecommerce, Interior Furniture",
+      "tagsVi": "Ecommerce, Interior Furniture",
+      "lead": "Mass&Matter story begins with earth timeless material - stone. Their product is the intersection of permanence and presence.",
+      "leadVi": "Câu chuyện của Mass&Matter bắt đầu từ một chất liệu trường tồn của trái đất - đá. Các sản phẩm là điểm giao thoa giữa sự vĩnh cửu và sự hiện diện.",
+      "role": "Designer",
+      "roleVi": "Designer/Webflow Developer",
+      "timeline": "2 months",
+      "timelineVi": "2 tháng",
+      "platform": "Figma + Webflow",
+      "platformVi": "Figma + Webflow",
+      "team": "SAYU. Studio",
+      "teamVi": "SAYU. Studio"
+    },
+    {
       "title": "LocaPay",
       "id": "locapay",
       "home": true,
@@ -110,27 +131,6 @@
       "platformVi": "Ứng dụng di động",
       "team": "3 designers",
       "teamVi": "3 designer"
-    },
-    {
-      "title": "Mass&Matter",
-      "id": "massmatter",
-      "home": true,
-      "featured": true,
-      "image": "/assets/img/Frame 2147260608.png",
-      "color": "#FFFFFF",
-      "year": "2024",
-      "tags": "Ecommerce, Interior Furniture",
-      "tagsVi": "Ecommerce, Interior Furniture",
-      "lead": "Mass&Matter story begins with earth timeless material - stone. Their product is the intersection of permanence and presence.",
-      "leadVi": "Câu chuyện của Mass&Matter bắt đầu từ một chất liệu trường tồn của trái đất - đá. Các sản phẩm là điểm giao thoa giữa sự vĩnh cửu và sự hiện diện.",
-      "role": "Designer",
-      "roleVi": "Designer/Webflow Developer",
-      "timeline": "2 months",
-      "timelineVi": "2 tháng",
-      "platform": "Figma + Webflow",
-      "platformVi": "Figma + Webflow",
-      "team": "SAYU. Studio",
-      "teamVi": "SAYU. Studio"
     }
   ]
 }
