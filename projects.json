@@ -3,8 +3,8 @@
     {
       "title": "Ledger",
       "id": "ledger",
-      "home": true,
-      "featured": true,
+      "home": false,
+      "featured": false,
       "image": "/assets/img/covers/cover-01.webp",
       "color": "#BFBEBF",
       "year": "2022",
