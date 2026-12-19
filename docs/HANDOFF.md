@@ -462,6 +462,17 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
   VI, mobile 375; không lỗi console. Thêm cấu hình `dist` (cổng 8766) vào `.claude/launch.json` để xem
   bản build. Lúc giao chưa khoá dự án nào: người dùng tự chọn trong CMS.
 
+## 21. Mobile: tiêu đề Works, Other projects dạng thumbnail (19/12)
+- "Works" rớt dòng thành "Wo / rks" ở 380px (DevTools có thanh cuộn): span quanh chữ "o" là chỗ được
+  ngắt dòng, và `29vw` to hơn bề ngang còn lại. Sửa: `.w-title { white-space: nowrap }`; mobile cỡ chữ
+  `min(140px, 100cqw / 3.12)` với `.w-hero` là container ("Works" rộng 3.03em, "Dự án" 2.74em).
+  Đã đẩy live (commit `8ab4800`).
+- Người dùng không thích Other projects trên mobile (dòng chữ dày, không có ảnh). Option mới
+  `works.js` › `mobileLayout: 'thumbs'` (G › Works · other projects › Mobile layout): mỗi dòng có ảnh
+  preview 4:3 bên trái (`clamp(104px, 34vw, 168px)`), tên, vai trò (chữ in hoa nhỏ), dịch vụ, `↗` nếu
+  có link. `'list'` = layout cũ. Ảnh thumbnail `loading=lazy` và `display: none` từ 768px, nên desktop
+  không tải thêm gì. Hàng lưới `auto auto 1fr` + `align-items: start` để dòng chữ ngắn không bị giãn.
+
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
 rê chuột tới item, chụp màn hình, so cạnh nhau với ảnh chụp Figma (`get_screenshot`), đọc

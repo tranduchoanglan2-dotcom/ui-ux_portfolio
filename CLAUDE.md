@@ -172,7 +172,8 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
 - Chữ lớn trang About là Manrope 700 nhưng chỉ có file 600/800 → đang hiển thị bằng 800.
   Thêm `manrope-*-700-normal.woff2` + `@font-face` là khớp Figma.
 - Thử nghiệm đang bật mặc định, tắt được: khung ảnh Other projects chạy theo chuột
-  (`works.js` → `followMouse`), kiểu Mask cho ảnh Other projects (`revealStyle`), nút EN/VI
+  (`works.js` → `followMouse`), kiểu Mask cho ảnh Other projects (`revealStyle`), Other projects trên
+  mobile có thumbnail (`mobileLayout: 'thumbs'`, 19/12; `'list'` = bản cũ), nút EN/VI
   (G › Language), thanh cuộn overlay (G › Site), pill gợi ý homepage (G › Home · slider).
 - Thử nghiệm có sẵn nhưng TẮT mặc định (15/12): chuyển trang kiểu Let's talk (`SITE.transition`
   'sheets', G › Site › Page transition; bản Pixel vẫn ô vuông), pill căn giữa con trỏ

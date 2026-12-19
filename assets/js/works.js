@@ -55,10 +55,12 @@
     const services = String(o.services || '').split(/,\s*/).map((s) => `<span class="nw">${escapeHTML(s)}</span>`).join(', ');
     return `
     <${tag} class="orow others__grid" data-i="${i}"${href}>
+      <span class="orow__thumb mask" aria-hidden="true"><span class="r"><img src="${escapeHTML(o.image)}" alt="" loading="lazy" decoding="async"></span></span>
       <span class="orow__cell c1"><span class="mask"><span class="r"><span class="n">${escapeHTML(o.name)}</span></span></span></span>
       <span class="orow__cell c2"><span class="mask"><span class="r"><span class="n">${escapeHTML(o.contribution)}</span></span></span></span>
       <span class="orow__cell c3"></span>
-      <span class="orow__cell c4"><span class="mask"><span class="r"><span class="n">${services}</span></span></span></span>
+      <span class="orow__cell c4"><span class="mask"><span class="r"><span class="n">${services}</span></span></span></span>${o.url ? `
+      <span class="orow__go mask" aria-hidden="true"><span class="r">↗</span></span>` : ''}
     </${tag}>`;
   }).join('');
   list.insertAdjacentHTML('beforeend', rowsHTML);
@@ -93,8 +95,13 @@
     followMouse: true,
     followDuration: 0.6,
     followEase: 'power3.out',
-    titleBar: false             // lilac bar over the "o" of "Works" (Figma) — removed on request; tick in G to bring it back
+    titleBar: false,            // lilac bar over the "o" of "Works" (Figma) — removed on request; tick in G to bring it back
+    // Phones (<768px) have no hover, so the preview images never show there.
+    // 'thumbs' (19/12): image thumbnail + name, role, services per row; 'list': text only (before 19/12)
+    mobileLayout: 'thumbs'
   };
+  const othersEl = document.querySelector('.others');
+  const syncMobileLayout = () => othersEl.classList.toggle('others--thumbs', CONFIG.mobileLayout === 'thumbs');
   const syncTitleBar = () => {
     const bar = document.querySelector('.w-title__bar');
     if (bar) bar.style.display = CONFIG.titleBar ? '' : 'none';
@@ -341,6 +348,7 @@
     }
     syncStyleCtrls();
     syncTitleBar();
+    syncMobileLayout();
     list.style.setProperty('--dim', CONFIG.dimOpacity);
     makeDrift();
     if (pointer) positionPreview(pointer.x, pointer.y);
@@ -388,6 +396,8 @@
         p.add(CONFIG, 'parallaxDuration', 0.1, 2, 0.05).name('Smoothing (s)').onChange(apply);
         const t = gui.addFolder('Title');
         t.add(CONFIG, 'titleBar').name('Lilac bar over the "o"').onChange(apply);
+        const m = gui.addFolder('Mobile layout (<768px)');
+        m.add(CONFIG, 'mobileLayout', { 'Thumbnails - image + text': 'thumbs', 'List - text only (old)': 'list' }).name('Rows').onChange(apply);
         [h, hl, p, t].forEach((folder) => folder.close());
       }
     });
