@@ -2,83 +2,82 @@
   "others": [
     {
       "name": "KAS 26",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, Infrastructure",
       "image": "/assets/img/other/other-kas26.webp",
       "url": "https://kas-26-website.webflow.io/",
+      "contribution": "Freelance",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Webflow Development, Infrastructure",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, Hạ tầng"
     },
     {
       "name": "Food from the Heart",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, Non-profit",
       "image": "/assets/img/other/other-ffth.webp",
       "url": "https://www.foodfromtheheart.sg/",
+      "contribution": "Freelance",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Webflow Development, Non-profit",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, Phi lợi nhuận"
     },
     {
       "name": "Hicomply",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, Compliance SaaS",
       "image": "/assets/img/other/other-hicomply.webp",
       "url": "https://www.hicomply.com/",
+      "contribution": "Freelance",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Webflow Development, Compliance SaaS",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, SaaS tuân thủ"
     },
     {
       "name": "PervasID",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, RFID Technology",
       "image": "/assets/img/other/other-pervasid.webp",
       "url": "https://pervasid.webflow.io/",
+      "contribution": "Freelance",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Webflow Development, RFID Technology",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, Công nghệ RFID"
     },
     {
       "name": "EXA Infrastructure",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, Telecom Infrastructure",
       "image": "/assets/img/other/other-exa.webp",
       "url": "https://www.exainfra.net/",
+      "contribution": "Freelance",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Webflow Development, Telecom Infrastructure",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, Hạ tầng viễn thông"
     },
     {
       "name": "Mass&Matter",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Ecommerce, Home & Living",
       "image": "/assets/img/other/other-massmatter.webp",
-      "url": "",
+      "contribution": "Freelance",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Ecommerce, Home & Living",
       "servicesVi": "Thiết kế UX/UI, Thương mại điện tử, Nội thất"
     },
     {
       "name": "SubOptic",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, Subsea Telecom",
       "image": "/assets/img/other/other-suboptic.webp",
       "url": "https://www.suboptic.org/",
+      "contribution": "Webflow Development",
       "contributionVi": "Freelance",
+      "services": "Design UX/UI, Webflow Development, Subsea Telecom",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, Viễn thông cáp biển"
     },
     {
       "name": "Passion Ball",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, Fundraising Event",
       "image": "/assets/img/other/other-passionball.webp",
       "url": "https://passionball.foodfromtheheart.sg/",
-      "contributionVi": "Freelance",
+      "contribution": "Webflow Development",
+      "contributionVi": "Webflow Development",
+      "services": "Design UX/UI, Webflow Development, Fundraising Event",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, Sự kiện gây quỹ"
     },
     {
       "name": "Agilitee",
-      "contribution": "Freelance",
-      "services": "Design UX/UI, Webflow Development, AI & Software",
       "image": "/assets/img/other/other-agilitee.webp",
       "url": "https://www.agilitee.com/",
-      "contributionVi": "Freelance",
+      "contribution": "Webflow Development",
+      "contributionVi": "Webflow Development",
+      "services": "Design UX/UI, Webflow Development, AI & Software",
       "servicesVi": "Thiết kế UX/UI, Phát triển Webflow, AI & Phần mềm"
     }
   ]
