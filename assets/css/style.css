@@ -539,7 +539,8 @@ body[data-page="project"] .header.on-dark .logo { color: #fff; }   /* over a dar
   display: flex; align-items: last baseline; justify-content: space-between;
   padding: calc(152 * var(--uw)) calc(38 * var(--uw)) 0 calc(32 * var(--uw));
 }
-.w-title { font-weight: 800; font-size: calc(216.068 * var(--uw)); line-height: 1.15; letter-spacing: -.005em; margin: 0; }
+.w-title { font-weight: 800; font-size: calc(216.068 * var(--uw)); line-height: 1.15; letter-spacing: -.005em; margin: 0;
+  white-space: nowrap; }   /* the span around the "o" is a break point: never "Wo / rks" */
 .w-title .mask { overflow-clip-margin: .1em; }
 .w-title__o { position: relative; display: inline-block; }
 .w-title__bar {
@@ -666,8 +667,10 @@ a.orow { cursor: pointer; }
 }
 @media (max-width: 767px) {
   :root { --uw: 1px; }
-  .w-hero { padding: 104px 20px 0; flex-wrap: wrap; gap: 4px 16px; }
+  .w-hero { padding: 104px 20px 0; flex-wrap: wrap; gap: 4px 16px; container-type: inline-size; }
   .w-title { font-size: clamp(88px, 29vw, 140px); }
+  /* fit the row it sits in (scrollbar and padding included): "Works" is 3.03em wide, "Dự án" 2.74em */
+  @supports (width: 1cqw) { .w-title { font-size: min(140px, calc(100cqw / 3.12)); } }
   .w-since { font-size: 13px; }
   .w-grid { grid-template-columns: 1fr; gap: 14px; margin: 18px 20px 0; }
   .card__title { font-size: 20px; }
