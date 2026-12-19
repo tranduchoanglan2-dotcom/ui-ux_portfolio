@@ -432,6 +432,36 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
   Domain management, gỡ tên miền chính thì `www` đi theo); Netlify chỉ còn
   `dylan-tran-portfolio.netlify.app`, vẫn chạy bản kéo thả cũ làm dự phòng.
 
+## 20. Pages CMS + dự án khoá bằng password (18/12)
+- **Pages CMS** (app.pagescms.org, người dùng tự dựng 18/12, commit `341dc9e`…`19aefe3`): nội dung
+  nằm ở `projects.json`, `other.json`, `profile.json`, `resume.json`, form ở `.pages.yml`. Mỗi lần
+  lưu trên CMS là một commit lên `main` → workflow deploy. `tools/make_dist.py` đọc các file JSON,
+  kiểm tra (id, màu, ảnh, link) rồi sinh `dist/assets/js/data.js`; `assets/js/data.js` trong repo chỉ
+  dùng khi mở thẳng file trên máy nên có thể khác site thật. Build cũng sinh URL gọn `/works/<id>`.
+  Máy này từng có bản sao chưa commit của các file đó (cũ hơn GitHub); 18/12 đã kéo `main` về,
+  bản sao cũ để ở scratchpad của phiên.
+- **Yêu cầu**: vẫn hiện dự án trên Home / Works nhưng bấm vào thì báo "unavailable" hoặc phải nhập
+  password. Người dùng chọn **khoá nhẹ**: repo public nên ảnh case study vẫn có URL công khai và
+  password đọc được trong `projects.json`; chỉ chặn người xem site. Phương án mã hoá ảnh (password ở
+  GitHub Secrets, ảnh gốc phải rời repo public hoặc chuyển repo private) đã đưa ra, không chọn.
+- **CMS**: mỗi dự án có `access` (select: `public` mặc định, `unavailable`, `password`) và `password`.
+  `make_dist.py` › `lock()`: bỏ password khỏi dist, thay bằng `lock` = sha256(`<id>:<password>`,
+  trim + NFC); `password` mà để trống thì dự án thành unavailable (in cảnh báo, không làm hỏng build).
+- **`assets/js/lock.js`** (`DP.Lock`, nạp sau `connect.js` ở index/works/project/about):
+  - Home (`openProject`) và Works (click card) gọi `Lock.guard(p, go)`: dự án khoá → hộp thoại;
+    đúng password → `go()` là transition cũ (ảnh nở). Card của 2 trang này có `data-lock-own`.
+  - Link khác tới dự án khoá (Next project, Sample trong Let's talk) bị chặn ở click capture.
+  - Mở link trực tiếp: `project.js` không dựng lát case study (không tải ảnh nào), hộp thoại hiện
+    trên hero lúc intro (nút "Back to works", không đóng bằng Esc/nền); đúng password → dựng case study.
+  - Đã mở khoá: localStorage `dp:unlock` = { id: lock }; đổi password trên CMS thì phải nhập lại.
+  - "Let’s talk" trong hộp thoại mở panel Let's talk **chồng lên** (z 700 > 650), đóng là quay lại hộp.
+  - Icon ổ khoá sau tên dự án trên card (`html.lock-badge`, chỉ khi còn khoá); panel G ›
+    "Locked projects": bật/tắt icon, tint, motion, ▶ Preview (password `demo` / unavailable).
+- Test 18/12 (build thử mSeller = password `demo`, VIME = unavailable, không lưu vào JSON):
+  Home + Works + Next project + Sample trong Let's talk, sai/đúng password, link trực tiếp, bản Pixel,
+  VI, mobile 375; không lỗi console. Thêm cấu hình `dist` (cổng 8766) vào `.claude/launch.json` để xem
+  bản build. Lúc giao chưa khoá dự án nào: người dùng tự chọn trong CMS.
+
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
 rê chuột tới item, chụp màn hình, so cạnh nhau với ảnh chụp Figma (`get_screenshot`), đọc

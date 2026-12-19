@@ -207,7 +207,17 @@
     'Move your mouse to explore': 'Di chuột để xem dự án',
     'Hover around': 'Rê chuột quanh đây',
     'Move to explore': 'Di chuột để khám phá',
-    'Hover to browse projects': 'Rê chuột để xem dự án'
+    'Hover to browse projects': 'Rê chuột để xem dự án',
+    // lock.js: password / unavailable dialog
+    'Password protected': 'Cần mật khẩu',
+    'Unavailable': 'Chưa công khai',
+    'This case study is shared on request. Enter the password to view it.': 'Case study này chỉ chia sẻ theo yêu cầu. Nhập mật khẩu để xem.',
+    'This case study isn’t public yet. Get in touch and I’ll walk you through it.': 'Case study này chưa công khai. Liên hệ với tôi để xem trực tiếp nhé.',
+    'Password': 'Mật khẩu',
+    'View project': 'Xem dự án',
+    'Enter the password first.': 'Bạn chưa nhập mật khẩu.',
+    'That password didn’t work. Try again.': 'Mật khẩu chưa đúng, bạn thử lại nhé.',
+    'Need the password? Let’s talk': 'Chưa có mật khẩu? Liên hệ với tôi'
   };
 
   Object.assign(VI, window.PROFILE_VI || {});

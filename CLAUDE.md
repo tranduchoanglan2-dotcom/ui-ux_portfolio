@@ -29,6 +29,12 @@ vì sao code đang như vậy.
 - **Deploy (GitHub Pages)**: push lên `main` → workflow `.github/workflows/pages.yml` chạy
   `tools/make_dist.py` rồi đăng `dist/` (~1 phút, xem tab Actions của repo). Site trên mạng là commit
   đã push, không phải file đang sửa trên máy. `dist/` sinh ra, đừng sửa tay.
+  Xem bản build trên máy: `python tools/make_dist.py` rồi preview `dist` (cổng 8766, `.claude/launch.json`).
+- **Nội dung = Pages CMS** (app.pagescms.org, từ 18/12): `projects.json`, `other.json`, `profile.json`,
+  `resume.json`, form ở `.pages.yml`. Mỗi lần lưu trên CMS là một commit lên `main` (→ deploy), nên
+  `git pull` trước khi sửa. `make_dist.py` kiểm tra các file đó rồi sinh `data.js` cho dist;
+  `assets/js/data.js` trong repo chỉ dùng khi mở thẳng file, có thể cũ hơn site thật.
+  Field mới trong JSON → thêm vào `.pages.yml` (có `description` để giải thích).
 - **Netlify (dự phòng, project `dylan-tran-portfolio`)**: `python tools/make_dist.py` → kéo thả `dist/`
   vào https://app.netlify.com/projects/dylan-tran-portfolio/deploys. Connector Netlify upload
   zip một lần nên hỏng với site ~50MB (lỗi 500) — đừng thử lại cách đó.
@@ -58,6 +64,7 @@ assets/js/data.js      PROJECTS (slider + grid nếu featured) và OTHER_PROJECT
 assets/js/i18n.js      EN/VI (thử nghiệm): từ điển VI, nút EN/VI, G › Language — nạp ngay sau data.js
 assets/js/case-studies.js  SINH RA bởi tools/slice_case_study.py — đừng sửa tay
 assets/js/connect.js   Panel "Let's talk" (mọi trang): nội dung trong TEMPLATE, mở bằng [data-connect]
+assets/js/lock.js      Dự án khoá (DP.Lock): hộp password / unavailable, icon ổ khoá trên card
 assets/js/core.js      window.DP: ease, cursor, Lenis, split line, preloader, chuyển trang
 assets/js/tuner.js     Panel G (lil-gui, chỉ tải khi bấm G lần đầu)
 assets/js/pixel.js     Bản Pixel: reveal ảnh bằng canvas + cover toàn màn hình
@@ -76,7 +83,7 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
 
 ## Kiến trúc
 - **Thứ tự script** trên mỗi trang: vendor → `data.js` → `i18n.js` → `core.js` → `tuner.js` → `pixel.js`
-  → `connect.js` → script của trang (index.html / about.html: `avatar.js` ngay trước `home.js` / `about.js`; project.html: `data.js` + `i18n.js` nằm trong `<head>`;
+  → `connect.js` → `lock.js` → script của trang (index.html / about.html: `avatar.js` ngay trước `home.js` / `about.js`; project.html: `data.js` + `i18n.js` nằm trong `<head>`;
   thêm `case-studies.js` ngay trước `project.js`).
   `pixel.js`, `connect.js` và trang gọi `DP.createTuner`, nên `tuner.js` phải đứng trước.
 - **Case study**: `project.js` đọc `CASE_STUDIES[p.id]`; có → dựng lát `<picture>` (AVIF/WebP,
@@ -85,6 +92,11 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
 - **Let's talk**: `DP.Connect` (`open`, `close`, `isOpen`). Khi mở: Lenis trang dừng, phần còn lại
   `inert`, URL `#lets-talk`. Script trang nào lắng nghe chuột toàn cửa sổ phải bỏ qua khi
   `DP.Connect.isOpen` (như `home.js`). Hover thanh tím = `.hl` + `highlight()`; pill đen = `.dp-pill`.
+- **Dự án khoá** (`lock.js`, 18/12): `access` trong CMS = `public` | `unavailable` | `password`.
+  Build thay password bằng `lock` = sha256(`<id>:<password>`). **Khoá nhẹ** theo lựa chọn của người
+  dùng: repo public nên password và ảnh case study vẫn đọc được ở GitHub. Home/Works gọi
+  `DP.Lock.guard(p, go)` (card có `data-lock-own`); link khác tới dự án khoá bị chặn ở click capture;
+  mở link trực tiếp thì `project.js` chỉ dựng case study sau khi đúng password. Chi tiết: HANDOFF mục 20.
 - **Ngôn ngữ**: chữ mới trên site (HTML, `data.js`, chữ do JS tạo) phải thêm bản dịch vào `VI`
   trong `i18n.js`; chữ JS tạo phải bọc `I18N.t()`.
 - **Thanh cuộn**: `html[data-sb]` (`core.js`, G › Site). Mặc định ẩn thanh native trên máy có
@@ -96,7 +108,8 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
 - **sessionStorage**: `dp:visited`, `dp:shared`, `dp:fx`, `dp:pxcolor`, `dp:pt` (vừa rời trang bằng
   chuyển trang "sheets" → inline script `<head>` thêm `pt-in`, trang mới bắt đầu bị phủ).
   **localStorage**: `dp:tuner:<id>` = giá trị đã chỉnh trong panel (ghi đè `CONFIG` trên máy đó);
-  `dp:tuner:i18n` giữ cả ngôn ngữ đang chọn, `dp:tuner:site` giữ kiểu thanh cuộn.
+  `dp:tuner:i18n` giữ cả ngôn ngữ đang chọn, `dp:tuner:site` giữ kiểu thanh cuộn;
+  `dp:unlock` = { id: lock } các dự án đã nhập đúng password.
 - **Panel**: `DP.createTuner({ id, title, config, build(folder, apply), apply, first })` —
   một panel mỗi trang, mỗi module một section, có Copy JSON / Reset.
 - **Chuyển trang**: link nội bộ bị chặn trong `core.js` → `Transition.leave` (fade; bản Pixel

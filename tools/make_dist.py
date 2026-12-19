@@ -1,6 +1,8 @@
 """Build the static website from Pages CMS content. Run python tools/make_dist.py."""
+import hashlib
 import json
 import re
+import unicodedata
 import shutil
 from html import escape
 from pathlib import Path
@@ -9,6 +11,7 @@ from urllib.parse import quote, unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
 PAGES = ['index.html', 'works.html', 'project.html', 'about.html', 'pixel.html']
+ACCESS = ('public', 'unavailable', 'password')
 
 
 def read(name):
@@ -21,6 +24,22 @@ def image(value):
     if not file.is_relative_to(ROOT / 'assets/img') or not file.is_file():
         raise ValueError(f'Missing image: {value}')
     return '/' + quote(path)
+
+
+def lock(project):
+    # Pages CMS "Truy cập". The plain password never reaches dist/: lock.js
+    # compares sha256("<id>:<password>") with `lock`. Light lock only - the
+    # repo is public, so the password and the case study images can be read there.
+    access = project.get('access') or 'public'
+    if access not in ACCESS:
+        raise ValueError(f"Unknown access for {project['id']}: {access}")
+    password = unicodedata.normalize('NFC', (project.pop('password', None) or '').strip())
+    if access == 'password' and not password:
+        print(f"Warning: {project['id']} has no password yet, so it shows as unavailable.")
+        access = 'unavailable'
+    project['access'] = access
+    if access == 'password':
+        project['lock'] = hashlib.sha256(f"{project['id']}:{password}".encode('utf8')).hexdigest()
 
 
 def link(value):
@@ -98,6 +117,7 @@ def build():
         if not re.fullmatch('#[0-9a-fA-F]{6}', p['color']):
             raise ValueError(p['color'])
         p['gallery'] = [image(src) for src in p.get('gallery') or []]
+        lock(p)
     for key in ['home', 'featured']:
         if not any(p.get(key, True) for p in projects):
             raise ValueError('Select at least one project for ' + key)

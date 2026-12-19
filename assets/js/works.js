@@ -19,6 +19,9 @@
     .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const projects = (window.PROJECTS || []).filter((p) => p.featured !== false);
   const others = window.OTHER_PROJECTS || [];
+  const Lock = DP.Lock;   // lock.js: password / unavailable projects
+  const lockBadge = (p) => (Lock ? Lock.badge(p) : '');
+  const lockLabel = (p) => (Lock && Lock.label(p) ? `, ${Lock.label(p)}` : '');
 
   const header = document.querySelector('.header');
   const grid = document.querySelector('.w-grid');
@@ -30,13 +33,13 @@
 
   /* ---------- Render: cards ---------- */
   grid.innerHTML = projects.map((p) => `
-    <a class="card" href="project.html?p=${encodeURIComponent(p.id)}" aria-label="${escapeHTML(p.title)} - ${escapeHTML(p.tags)}, ${escapeHTML(p.year)}">
+    <a class="card" href="project.html?p=${encodeURIComponent(p.id)}" data-lock-own aria-label="${escapeHTML(p.title)} - ${escapeHTML(p.tags)}, ${escapeHTML(p.year)}${escapeHTML(lockLabel(p))}">
       <span class="card__media"><span class="card__reveal">
         <img class="card__img" src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async">
       </span><span class="card__shade"></span></span>
       <span class="card__info">
         <span class="card__bar"></span>
-        <span class="mask"><span class="card__title">${escapeHTML(p.title)}</span></span>
+        <span class="mask"><span class="card__title">${escapeHTML(p.title)}${lockBadge(p)}</span></span>
         <span class="mask"><span class="card__meta">${escapeHTML(p.tags)}, ${escapeHTML(p.year)}</span></span>
       </span>
       <span class="card__arrow">${arrowSVG}</span>
@@ -398,15 +401,16 @@
     e.preventDefault();
     const p = projects[cards.indexOf(card)];
     const img = card.querySelector('.card__img');
-    const scale = new DOMMatrix(getComputedStyle(img).transform).a || 1;
-    Transition.expand({
+    const go = () => Transition.expand({
       href: card.getAttribute('href'),
       media: card.querySelector('.card__media'),
-      src: p.image, color: p.color, imgScale: scale,
+      src: p.image, color: p.color,
+      imgScale: new DOMMatrix(getComputedStyle(img).transform).a || 1,   // read now: the hover zoom may have eased off
       fade: [header, document.querySelector('.w-hero'), document.querySelector('.others'),
         card.querySelector('.card__info'), card.querySelector('.card__arrow'),
         ...cards.filter((c) => c !== card)]
     });
+    if (Lock) Lock.guard(p, go); else go();   // locked: dialog first, the expand after the password
   });
 
   /* ---------- Cursor: plain dot here (cards carry their own hover) ---------- */

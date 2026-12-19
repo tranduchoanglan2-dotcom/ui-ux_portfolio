@@ -3,6 +3,8 @@
    Arrives seamlessly from the homepage "See detail" expand transition.
    Projects with a Figma case study (assets/js/case-studies.js) render it as
    stacked, lazy-loaded image slices; the others keep the placeholder template.
+   Locked projects (lock.js): the dialog comes up over the hero and the case
+   study is only built after the right password.
    ========================================================================== */
 (() => {
   const { gsap, Cursor } = window.DP;
@@ -10,6 +12,8 @@
   const list = window.PROJECTS || [];
   const p = window.__PROJECT || list[0];
   if (!p) return;
+  const Lock = DP.Lock;
+  const locked = !!(Lock && Lock.isLocked(p));
 
   /* ---------- Settings (panel G › "Project · case study") ---------- */
   const CONFIG = {
@@ -76,7 +80,7 @@
   const study = CONFIG.caseStudy && (custom || (cs?.studies && Object.hasOwn(cs.studies, p.id) && cs.studies[p.id]));
   const template = document.querySelector('.p-template');
   let slices = [];
-  if (study && caseEl) {
+  function buildCase() {
     if (template) template.remove();          // its images never load
     const dir = `assets/case/${p.id}/`;
     const set = (n, ext) => cs.widths.map((w) => `${dir}${n}-${w}.${ext} ${w}w`).join(', ');
@@ -106,8 +110,17 @@
     document.body.classList.add('has-case');
     slices = [...caseEl.children];
     applyCase();
+  }
+  if (study && caseEl) {
+    if (!locked) buildCase();
+    else if (template) template.remove();     // locked: no slice is requested before the password
   } else if (caseEl) {
     caseEl.remove();
+  }
+  function unlockPage() {
+    if (!study || !caseEl || slices.length) return;
+    buildCase();
+    if (window.ScrollTrigger) { sliceEntrances(); ScrollTrigger.refresh(); }
   }
 
   /* ---------- Fill content ---------- */
@@ -203,7 +216,7 @@
     DP.runPreloader([heroImg]).then((fromPreloader) => {
       const tl = gsap.timeline({
         defaults: { ease: 'custom-our' },
-        onComplete: () => { if (lenis) lenis.start(); Cursor.enable(); }
+        onComplete: () => { if (lenis && !(Lock && Lock.isOpen)) lenis.start(); Cursor.enable(); }
       });
       let t0 = 0.05;
       if (!shared) {
@@ -222,6 +235,8 @@
         .to(bar, { scaleX: 1, duration: 0.8 }, t0 + 0.1)
         .add(DP.revealLines(split), t0 + 0.15)
         .to(meta, { yPercent: 0, duration: 1, stagger: 0.1 }, t0 + 0.3);
+      // locked: the dialog comes up over the hero ("Back to works", or the password)
+      if (locked) tl.add(() => Lock.open(p, { page: true, onUnlock: unlockPage }), t0 + 0.5);
     });
   });
 

@@ -20,6 +20,9 @@
   const escapeHTML = value => String(value ?? '').replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const projects = (window.PROJECTS || []).filter((p) => p.home !== false);
+  const Lock = DP.Lock;   // lock.js: password / unavailable projects
+  const lockBadge = (p) => (Lock ? Lock.badge(p) : '');
+  const lockLabel = (p) => (Lock && Lock.label(p) ? `, ${Lock.label(p)}` : '');
 
   const CONFIG = {
     edgeZone: 0.15,             // 0–0.4 of the viewport width, on each side
@@ -53,8 +56,8 @@
   /* ---------- Render items from data.js ---------- */
   track.innerHTML = projects.map((p, i) => `
     <li class="gallery__item" data-index="${i}">
-      <a class="gallery__link" href="project.html?p=${encodeURIComponent(p.id)}"
-         aria-label="${escapeHTML(p.title)} - ${escapeHTML(p.tags)}, ${escapeHTML(p.year)}">
+      <a class="gallery__link" href="project.html?p=${encodeURIComponent(p.id)}" data-lock-own
+         aria-label="${escapeHTML(p.title)} - ${escapeHTML(p.tags)}, ${escapeHTML(p.year)}${escapeHTML(lockLabel(p))}">
         <div class="gallery__media">
           <img class="gallery__img" src="${escapeHTML(p.image)}" alt="" draggable="false" decoding="async">
           <span class="gallery__shade"></span>
@@ -63,7 +66,7 @@
       <div class="gallery__caption" aria-hidden="true">
         <span class="gallery__bar"></span>
         <span class="gallery__text">
-          <span class="mask"><span class="gallery__title">${escapeHTML(p.title)}</span></span>
+          <span class="mask"><span class="gallery__title">${escapeHTML(p.title)}${lockBadge(p)}</span></span>
           <span class="mask"><span class="gallery__meta">${escapeHTML(p.tags)}, ${escapeHTML(p.year)}</span></span>
         </span>
       </div>
@@ -249,13 +252,16 @@
 
   function openProject(idx) {
     const p = projects[idx];
-    state.busy = true;
-    const fade = [header, document.querySelector('.hero'), captions[idx].el,
-      ...items.filter((_, j) => j !== idx)];
-    Transition.expand({
-      href: `project.html?p=${encodeURIComponent(p.id)}`,
-      media: medias[idx], src: p.image, color: p.color, fade
-    });
+    const go = () => {
+      state.busy = true;
+      const fade = [header, document.querySelector('.hero'), captions[idx].el,
+        ...items.filter((_, j) => j !== idx)];
+      Transition.expand({
+        href: `project.html?p=${encodeURIComponent(p.id)}`,
+        media: medias[idx], src: p.image, color: p.color, fade
+      });
+    };
+    if (Lock) Lock.guard(p, go); else go();   // locked: dialog first, the expand after the password
   }
 
   /* ---------- Events ---------- */
@@ -264,6 +270,7 @@
     if (e.pointerType !== 'mouse') return;
     if (e.clientX === 0 && e.clientY === 0 && !e.movementX && !e.movementY) return; // synthetic load event
     if (DP.Connect && DP.Connect.isOpen) return;     // "Let's talk" panel is over the strip
+    if (Lock && Lock.isOpen) return;                 // so is the password dialog
     if (hint.on && (hint.x == null || Math.hypot(e.clientX - hint.x, e.clientY - hint.y) > 6)) hideHint();
     armHint();
     const overPanel = !!(e.target.closest && e.target.closest('.lil-gui'));
@@ -298,7 +305,7 @@
   }
   function showHint(force) {
     if (!force && (!CONFIG.hint || hint.on || DP.touch || !state.ready || state.busy || state.focused >= 0)) return;
-    if (DP.Connect && DP.Connect.isOpen) return;
+    if ((DP.Connect && DP.Connect.isOpen) || (Lock && Lock.isOpen)) return;
     if (!force && DP.Avatar && DP.Avatar.hovered) return;   // pointer resting on the avatar (avatar.js)
     const el = hintEl();
     el.firstElementChild.textContent = T(CONFIG.hintText);
@@ -351,7 +358,7 @@
   // Click anywhere else closes the focused card ("Close" cursor)
   document.addEventListener('click', (e) => {
     if (state.focused < 0 || state.busy) return;
-    if (e.target.closest('.gallery__item, a, button, .lil-gui, .lt')) return;
+    if (e.target.closest('.gallery__item, a, button, .lil-gui, .lt, .lk')) return;
     unfocus();
   });
   window.addEventListener('keydown', (e) => {

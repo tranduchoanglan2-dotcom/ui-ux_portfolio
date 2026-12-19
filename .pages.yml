@@ -147,6 +147,20 @@ content:
             label: "Hiện trên Works"
             type: "boolean"
             default: true
+          - name: access
+            label: "Truy cập"
+            type: "select"
+            default: "public"
+            description: "**Unavailable**: vẫn hiện trên trang chủ và Works, bấm vào chỉ báo chưa công khai. **Cần password**: nhập đúng password mới xem."
+            options:
+              values:
+                - { value: "public", label: "Công khai" }
+                - { value: "unavailable", label: "Unavailable - không mở được" }
+                - { value: "password", label: "Cần password" }
+          - name: password
+            label: "Password (khi chọn Cần password)"
+            type: "string"
+            description: "Repo GitHub đang public nên ai vào repo cũng đọc được password này: **đừng dùng mật khẩu thật**. Bỏ trống thì dự án hiện như Unavailable. Đổi password thì người đã mở phải nhập lại."
           - name: image
             label: "Ảnh bìa (331 × 243)"
             type: "image"
