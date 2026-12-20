@@ -27,7 +27,7 @@
   const SHEET_COLORS = ['#B3A4DA', '#CDC1EC', '#EDE9E2'];
 
   const CONFIG = {
-    width: 57,                 // panel width, % of the viewport (Figma 820 / 1440; tablet 80%, phone 100%)
+    width: 57,                 // desktop width in vw; mobile reserves a tappable gutter
     inset: 16,                 // design px between the panel and the screen edges (0 = edge to edge)
     openDuration: 1.1,         // s, panel slide in (the main motion)
     openEase: 'custom-popup',
@@ -101,11 +101,10 @@
         <p class="lt__eyebrow" data-lt-item><span class="lt__dot"></span>${T('Let’s talk')}</p>
         <h2 class="lt__title" id="lt-title">${T('How we can work together, where to find me, and a few quick answers.')}</h2>
 
-        <section class="lt__sec" style="--mt:80" aria-labelledby="lt-s1">
-          <h3 class="lt__chip" id="lt-s1" data-lt-item><span class="lt__dot"></span>${T('Contact')}</h3>
-          <p class="lt__intro" data-lt-item>${T('Email is the fastest way to reach me. Tell me a little about the product and the timeline, and I usually reply within a day or two.')}</p>
+        <section class="lt__sec lt-contact" aria-labelledby="lt-s1">
+          <h3 class="lt__chip" id="lt-s1"><span class="lt__dot"></span>${T('Contact')}</h3>
           <dl class="lt-rows">
-            <div class="lt-row" data-lt-item>
+            <div class="lt-row">
               <dt class="lt-row__label">${T('Email')}</dt>
               <dd class="lt-row__value">
                 <button class="lt-copy" type="button" data-copy="${EMAIL}" aria-describedby="lt-copy-tip">
@@ -116,7 +115,7 @@
                 <a class="lt-mailto" href="mailto:${EMAIL}" data-hl><span class="hl">${T('Or open your mail app ↗')}</span></a>
               </dd>
             </div>
-            <div class="lt-row" data-lt-item>
+            <div class="lt-row">
               <dt class="lt-row__label">${T('Channels')}</dt>
               <dd class="lt-row__value">
                 <ul class="lt-links">
@@ -127,6 +126,7 @@
               </dd>
             </div>${CONFIG.clock ? clockRow() : ''}
           </dl>
+          <p class="lt__intro" data-lt-item>${T('Email is the fastest way to reach me. Tell me a little about the product and the timeline, and I usually reply within a day or two.')}</p>
         </section>
 
         <section class="lt__sec" style="--mt:100" aria-labelledby="lt-s2">

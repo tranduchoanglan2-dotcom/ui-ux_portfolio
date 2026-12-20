@@ -167,14 +167,14 @@
     // Page transition (original version; Pixel keeps its squares):
     //   fade   — noho: the page fades out (until 15/12)
     //   sheets — like opening "Let's talk": lilac sheets, then a page-colour sheet slide in
-    //            from the right; the next page opens with them sliding away
+    //            along the selected axis; the next page opens with them sliding away
     transition: 'fade',
     ptDuration: 1.1,       // s per sheet (Let's talk: 1.1)
     ptStagger: 0.08,       // s between sheets
     ptEase: 'custom-popup',
     ptSheets: 2,           // lilac sheets ahead of the page-colour one (0–2)
     ptTint: 0.42,          // page darkening under the sheets (Let's talk backdrop)
-    ptExit: 'left'         // next page: sheets carry on 'left' | go back 'right' (like Let's talk closing)
+    ptExit: 'left'         // left/right enter from right, down/up travel vertically through both pages
   };
   // first paint: the saved choice (createTuner merges it into SITE later, keeping SITE as the defaults)
   let sb0 = SITE.scrollbar;
@@ -236,7 +236,10 @@
         p.add(SITE, 'pillGap', 0, 40, 1).name('Distance (beside)').onChange(apply);
         const t = f.addFolder('Page transition');
         t.add(SITE, 'transition', { 'Fade (noho)': 'fade', 'Sheets (like Let’s talk)': 'sheets' }).name('Style');
-        t.add(SITE, 'ptExit', { 'Carry on to the left': 'left', 'Back to the right': 'right' }).name('Next page: sheets go');
+        t.add(SITE, 'ptExit', {
+          'Carry on to the left': 'left', 'Back to the right': 'right',
+          'Top to bottom': 'down', 'Bottom to top': 'up'
+        }).name('Sheet direction');
         t.add(SITE, 'ptSheets', 0, 2, 1).name('Lilac sheets');
         t.add(SITE, 'ptDuration', 0.3, 2.5, 0.05).name('Duration (s)');
         t.add(SITE, 'ptStagger', 0, 0.3, 0.01).name('Sheet stagger (s)');
@@ -434,25 +437,32 @@
     const d = () => (REDUCED ? 0 : SITE.ptDuration);
     const gap = () => (REDUCED ? 0 : SITE.ptStagger);
 
-    /** in from the right, one after another (Let's talk open) */
+    function offset(entering) {
+      const dir = SITE.ptExit;
+      if (dir === 'down' || dir === 'up') {
+        return { yPercent: (dir === 'down' ? 100 : -100) * (entering ? -1 : 1) };
+      }
+      return { xPercent: entering || dir === 'right' ? 100 : -100 };
+    }
+
     function cover(onComplete) {
       const { tint, sheets } = build();
-      gsap.set(sheets, { xPercent: 100 });
+      gsap.set(sheets, offset(true));
       gsap.set(tint, { opacity: 0 });
       const tl = gsap.timeline({ onComplete });
       tl.to(tint, { opacity: SITE.ptTint, duration: d() * 0.8, ease: 'power2.out' }, 0);
-      sheets.forEach((sh, i) => tl.to(sh, { xPercent: 0, duration: d(), ease: SITE.ptEase }, i * gap()));
+      sheets.forEach((sh, i) => tl.to(sh, { xPercent: 0, yPercent: 0, duration: d(), ease: SITE.ptEase }, i * gap()));
       return tl;
     }
     /** start covered, then the page-colour sheet leaves first and the lilac ones trail it */
     function uncover(delay = 0.05) {
       const { tint, sheets } = build();
-      const out = SITE.ptExit === 'right' ? 100 : -100;
-      gsap.set(sheets, { xPercent: 0 });
+      const out = offset(false);
+      gsap.set(sheets, { xPercent: 0, yPercent: 0 });
       gsap.set(tint, { opacity: SITE.ptTint });
       html.classList.add('pt-arrived');   // the CSS cover hands over to the real sheets
       const tl = gsap.timeline({ delay, onComplete: () => { if (layer) { layer.remove(); layer = null; } } });
-      sheets.slice().reverse().forEach((sh, i) => tl.to(sh, { xPercent: out, duration: d(), ease: SITE.ptEase }, i * gap()));
+      sheets.slice().reverse().forEach((sh, i) => tl.to(sh, { ...out, duration: d(), ease: SITE.ptEase }, i * gap()));
       tl.to(tint, { opacity: 0, duration: d() * 0.9 + sheets.length * gap(), ease: 'power2.inOut' }, 0);
       return tl;
     }
