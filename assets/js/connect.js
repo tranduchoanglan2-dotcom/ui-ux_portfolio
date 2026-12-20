@@ -27,7 +27,7 @@
   const SHEET_COLORS = ['#B3A4DA', '#CDC1EC', '#EDE9E2'];
 
   const CONFIG = {
-    width: 57,                 // desktop width in vw; mobile reserves a tappable gutter
+    width: 57,                 // panel width, % of the viewport (Figma 820 / 1440; tablet 80%, phone 100%)
     inset: 16,                 // design px between the panel and the screen edges (0 = edge to edge)
     openDuration: 1.1,         // s, panel slide in (the main motion)
     openEase: 'custom-popup',
@@ -58,9 +58,9 @@
     <li class="lt-offer" data-lt-item>
       <div class="lt-offer__head"><h3 class="lt-offer__title">${T(title)}</h3><p class="lt-offer__meta">${T(meta)}</p></div>
       <p class="lt-offer__text">${T(text)}</p>
-      ${projectImage(sampleId) ? `<a class="lt-offer__sample" href="project.html?p=${sampleId}" data-hl>
+      ${projectImage(sampleId) ? `<a class="lt-offer__sample" href="project.html?p=${sampleId}" aria-label="${sampleName}">
         <span class="lt-offer__thumb"><img src="${projectImage(sampleId)}" alt="" decoding="async"></span>
-        <span class="lt-offer__cap"><span class="hl">${T('Sample')} · ${sampleName}</span></span></a>` : ''}
+        </a>` : ''}
     </li>`;
   const qa = (n, q, a) => `
     <li class="lt-q" data-lt-item>
@@ -101,10 +101,11 @@
         <p class="lt__eyebrow" data-lt-item><span class="lt__dot"></span>${T('Let’s talk')}</p>
         <h2 class="lt__title" id="lt-title">${T('How we can work together, where to find me, and a few quick answers.')}</h2>
 
-        <section class="lt__sec lt-contact" aria-labelledby="lt-s1">
-          <h3 class="lt__chip" id="lt-s1"><span class="lt__dot"></span>${T('Contact')}</h3>
+        <section class="lt__sec" style="--mt:80" aria-labelledby="lt-s1">
+          <h3 class="lt__chip" id="lt-s1" data-lt-item><span class="lt__dot"></span>${T('Contact')}</h3>
+          <p class="lt__intro" data-lt-item>${T('Email is the fastest way to reach me. Tell me a little about the product and the timeline, and I usually reply within a day or two.')}</p>
           <dl class="lt-rows">
-            <div class="lt-row">
+            <div class="lt-row" data-lt-item>
               <dt class="lt-row__label">${T('Email')}</dt>
               <dd class="lt-row__value">
                 <button class="lt-copy" type="button" data-copy="${EMAIL}" aria-describedby="lt-copy-tip">
@@ -115,7 +116,7 @@
                 <a class="lt-mailto" href="mailto:${EMAIL}" data-hl><span class="hl">${T('Or open your mail app ↗')}</span></a>
               </dd>
             </div>
-            <div class="lt-row">
+            <div class="lt-row" data-lt-item>
               <dt class="lt-row__label">${T('Channels')}</dt>
               <dd class="lt-row__value">
                 <ul class="lt-links">
@@ -126,7 +127,6 @@
               </dd>
             </div>${CONFIG.clock ? clockRow() : ''}
           </dl>
-          <p class="lt__intro" data-lt-item>${T('Email is the fastest way to reach me. Tell me a little about the product and the timeline, and I usually reply within a day or two.')}</p>
         </section>
 
         <section class="lt__sec" style="--mt:100" aria-labelledby="lt-s2">
@@ -159,7 +159,7 @@
 
   /* ---------- State ---------- */
   let root = null; let backdrop = null; let panel = null; let inner = null; let title = null; let split = null;
-  let sheets = []; let closeBtn = null; let pill = null;
+  let sheets = []; let closeBtn = null; let hidePanelPill = () => {};
   let isOpen = false; let pushed = false; let trigger = null; let lenisWasOn = false; let plenis = null;
   let tl = null; let clockTimer = 0; let inerted = [];
 
@@ -203,54 +203,24 @@
   }
 
   /* ---------- "Click to copy" pill (follows the cursor over the email) ---------- */
-  let pillX = null; let pillY = null; let pillOn = false; let pillTimer = 0;
-  const pillText = (txt) => { pill.firstElementChild.textContent = txt; };
-  function pillAt(x, y, instant) {
-    const p = DP.pillAt(x, y, pill);   // gap + text size: panel G › Site
-    if (instant || !pillX) { gsap.set(pill, { x: p.x, y: p.y }); }
-    else { pillX(p.x); pillY(p.y); }
-  }
-  function pillShow(on) {
-    if (on === pillOn) return;
-    pillOn = on;
-    if (DP.pillShown) DP.pillShown('lt', on);   // centred pills hide the dot (G › Site › Pills)
-    gsap.to(pill, {
-      autoAlpha: on ? 1 : 0, scale: on ? 1 : 0.6,
-      duration: DP.REDUCED ? 0 : (on ? 0.45 : 0.3), ease: on ? 'custom-our' : 'power2.out', overwrite: 'auto'
-    });
-  }
+  function bindCopy(copyBtn, mail, pill, live, scrollHost) {
+    let pillX = null; let pillY = null; let pillOn = false; let pillTimer = 0;
+    const pillText = (txt) => { pill.firstElementChild.textContent = txt; };
+    function pillAt(x, y, instant) {
+      const p = DP.pillAt(x, y, pill);   // gap + text size: panel G › Site
+      if (instant || !pillX) { gsap.set(pill, { x: p.x, y: p.y }); }
+      else { pillX(p.x); pillY(p.y); }
+    }
+    function pillShow(on) {
+      if (on === pillOn) return;
+      pillOn = on;
+      if (DP.pillShown) DP.pillShown('lt', on);   // centred pills hide the dot (G › Site › Pills)
+      gsap.to(pill, {
+        autoAlpha: on ? 1 : 0, scale: on ? 1 : 0.6,
+        duration: DP.REDUCED ? 0 : (on ? 0.45 : 0.3), ease: on ? 'custom-our' : 'power2.out', overwrite: 'auto'
+      });
+    }
 
-  function build() {
-    if (root) return;
-    root = document.createElement('div');
-    root.className = 'lt';
-    root.innerHTML = template();
-    document.body.appendChild(root);
-    backdrop = root.querySelector('.lt__backdrop');
-    sheets = [...root.querySelectorAll('.lt__sheet')];
-    panel = root.querySelector('.lt__panel');
-    inner = root.querySelector('.lt__inner');
-    title = root.querySelector('.lt__title');
-    closeBtn = root.querySelector('.lt__close');
-    pill = root.querySelector('.lt__pill');
-    applyConfig();
-
-    backdrop.addEventListener('click', () => close());
-    closeBtn.addEventListener('click', () => close());
-    root.querySelector('.lt__top').addEventListener('click', () => {
-      if (plenis) plenis.scrollTo(0, { duration: 1.2 }); else panel.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Cursor: "Close" over the tinted page, the plain dot over the panel
-    root.addEventListener('pointerover', (e) => {
-      if (!isOpen) return;
-      Cursor.set(e.target.closest('.lt__panel') ? 'default' : 'close');
-    });
-
-    // Lilac bar on the email and every link
-    root.querySelectorAll('[data-hl]').forEach((a) => highlight(a, a.querySelector('.hl')));
-    const copyBtn = root.querySelector('.lt-copy');
-    const mail = copyBtn.querySelector('.lt-copy__mail');
     highlight(mail, mail);
 
     // Pill: in over the address text, out when the pointer leaves it
@@ -266,10 +236,10 @@
     });
     mail.addEventListener('pointermove', (e) => { if (pillOn && e.pointerType === 'mouse') pillAt(e.clientX, e.clientY); });
     mail.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(pillTimer); pillShow(false); } });
-    panel.addEventListener('scroll', () => { if (pillOn && !mail.matches(':hover')) pillShow(false); }, { passive: true });
+    const onScroll = () => { if (pillOn && !mail.matches(':hover')) pillShow(false); };
+    scrollHost.addEventListener('scroll', onScroll, { passive: true });
 
     // Copy the address
-    const live = root.querySelector('.lt-copy__live');
     copyBtn.addEventListener('click', (e) => {
       copy(copyBtn.dataset.copy).then((ok) => {
         // Clipboard blocked: select the address so Ctrl/⌘ + C works
@@ -291,6 +261,45 @@
         }, ok ? 1600 : 3200);
       });
     });
+
+    return () => {
+      clearTimeout(pillTimer);
+      pillShow(false);
+      live.textContent = '';
+    };
+  }
+
+  function build() {
+    if (root) return;
+    root = document.createElement('div');
+    root.className = 'lt';
+    root.innerHTML = template();
+    document.body.appendChild(root);
+    backdrop = root.querySelector('.lt__backdrop');
+    sheets = [...root.querySelectorAll('.lt__sheet')];
+    panel = root.querySelector('.lt__panel');
+    inner = root.querySelector('.lt__inner');
+    title = root.querySelector('.lt__title');
+    closeBtn = root.querySelector('.lt__close');
+    applyConfig();
+
+    backdrop.addEventListener('click', () => close());
+    closeBtn.addEventListener('click', () => close());
+    root.querySelector('.lt__top').addEventListener('click', () => {
+      if (plenis) plenis.scrollTo(0, { duration: 1.2 }); else panel.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Cursor: "Close" over the tinted page, the plain dot over the panel
+    root.addEventListener('pointerover', (e) => {
+      if (!isOpen) return;
+      Cursor.set(e.target.closest('.lt__panel') ? 'default' : 'close');
+    });
+
+    // Lilac bar on the email and every link
+    root.querySelectorAll('[data-hl]').forEach((a) => highlight(a, a.querySelector('.hl')));
+    const copyBtn = root.querySelector('.lt-copy');
+    hidePanelPill = bindCopy(copyBtn, copyBtn.querySelector('.lt-copy__mail'),
+      root.querySelector('.lt__pill'), root.querySelector('.lt-copy__live'), panel);
 
     // FAQ accordion
     root.querySelectorAll('.lt-q').forEach((li) => {
@@ -422,8 +431,7 @@
     if (!isOpen) return;
     isOpen = false;
     clearInterval(clockTimer);
-    clearTimeout(pillTimer);
-    pillShow(false);
+    hidePanelPill();
     if (!fromHistory) {
       if (pushed && history.state && history.state.dpConnect) history.back();
       else if (window.location.hash === HASH) history.replaceState(history.state, '', window.location.pathname + window.location.search);
@@ -452,6 +460,28 @@
     Cursor.set('default');
     if (trigger && trigger.focus && document.contains(trigger)) trigger.focus({ preventScroll: true });
     trigger = null;
+  }
+
+  // Keep the mailto fallback until JS is ready. Bind on the actual document
+  // only, not on the miniature copy rendered by the About page.
+  const aboutLink = document.querySelector('.ab-doc a.ab-link[href^="mailto:"]');
+  if (aboutLink) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ab-link hl';
+    button.dataset.copy = EMAIL;
+    button.textContent = aboutLink.textContent;
+    button.setAttribute('aria-label', T('Click to copy') + ' ' + EMAIL);
+    aboutLink.replaceWith(button);
+    const tip = document.createElement('div');
+    tip.className = 'dp-pill';
+    tip.setAttribute('aria-hidden', 'true');
+    tip.appendChild(document.createElement('span'));
+    const live = document.createElement('span');
+    live.className = 'sr-only';
+    live.setAttribute('aria-live', 'polite');
+    document.body.append(tip, live);
+    bindCopy(button, button, tip, live, window);
   }
 
   /* ---------- Wiring ---------- */

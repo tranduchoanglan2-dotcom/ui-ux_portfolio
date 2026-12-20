@@ -168,13 +168,13 @@
     //   fade   — noho: the page fades out (until 15/12)
     //   sheets — like opening "Let's talk": lilac sheets, then a page-colour sheet slide in
     //            along the selected axis; the next page opens with them sliding away
-    transition: 'fade',
+    transition: 'sheets',
     ptDuration: 1.1,       // s per sheet (Let's talk: 1.1)
     ptStagger: 0.08,       // s between sheets
     ptEase: 'custom-popup',
     ptSheets: 2,           // lilac sheets ahead of the page-colour one (0–2)
     ptTint: 0.42,          // page darkening under the sheets (Let's talk backdrop)
-    ptExit: 'left'         // left/right enter from right, down/up travel vertically through both pages
+    ptExit: 'up'           // left/right enter from right, down/up travel vertically through both pages
   };
   // first paint: the saved choice (createTuner merges it into SITE later, keeping SITE as the defaults)
   let sb0 = SITE.scrollbar;
@@ -286,12 +286,19 @@
   }
   function splitLines(el) {
     if (!el || !window.SplitText) return { lines: el ? [el] : [], from: 108, revert() {} };
+    const copyButton = el.querySelector('button.ab-link');
     return SplitText.create(el, {
       type: 'lines',
       mask: 'lines',
+      ignore: 'button.ab-link',
+      aria: copyButton ? 'none' : 'auto',
       linesClass: 'line',
       autoSplit: true,
       onSplit(self) {
+        // Auto-split rebuilds the HTML on resize. Preserve the bound control.
+        if (copyButton && !el.contains(copyButton)) {
+          el.querySelector('button.ab-link')?.replaceWith(copyButton);
+        }
         self.from = lineFrom(el);
         if (el.dataset.revealed !== '1') gsap.set(self.lines, { yPercent: self.from });
       }
@@ -368,6 +375,7 @@
   storage.del('dp:shared');
   // left the last page under the "sheets" transition? (the <head> script covered this page: html.pt-in)
   const sheetsIn = html.classList.contains('pt-in');
+  const arrivalDirection = storage.get('dp:pt');
   storage.del('dp:pt');
 
   /** Call once start poses are set: un-hides [data-intro] content.
@@ -375,7 +383,12 @@
   const markReady = () => {
     html.classList.add('is-ready');
     if (pixelOn() && introMode === 'return') window.DP.Pixel.arrive();
-    else if (sheetsIn && introMode === 'return') Sheets.arrive();
+    else if (sheetsIn && introMode === 'return') {
+      // About can be ready before the tuner restores its settings.
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', Sheets.arrive, { once: true });
+      } else Sheets.arrive();
+    }
   };
 
   /* ------------------------------------------------------------------------
@@ -391,7 +404,9 @@
 
     if (REDUCED) { gsap.set(pre, { display: 'none' }); return Promise.resolve(false); }
 
-    gsap.from(parts, { yPercent: 108, duration: 0.9, stagger: 0.08, ease: 'custom-our' });
+    gsap.set(parts, { yPercent: 120 });
+    pre.classList.add('is-primed');
+    gsap.to(parts, { yPercent: 0, duration: 0.9, stagger: 0.08, ease: 'custom-our' });
 
     const loaded = Promise.all([waitImages(images, 6000), fontsReady()]);
     return new Promise((resolve) => {
@@ -437,8 +452,7 @@
     const d = () => (REDUCED ? 0 : SITE.ptDuration);
     const gap = () => (REDUCED ? 0 : SITE.ptStagger);
 
-    function offset(entering) {
-      const dir = SITE.ptExit;
+    function offset(entering, dir = SITE.ptExit) {
       if (dir === 'down' || dir === 'up') {
         return { yPercent: (dir === 'down' ? 100 : -100) * (entering ? -1 : 1) };
       }
@@ -455,9 +469,9 @@
       return tl;
     }
     /** start covered, then the page-colour sheet leaves first and the lilac ones trail it */
-    function uncover(delay = 0.05) {
+    function uncover(delay = 0.05, direction = SITE.ptExit) {
       const { tint, sheets } = build();
-      const out = offset(false);
+      const out = offset(false, direction);
       gsap.set(sheets, { xPercent: 0, yPercent: 0 });
       gsap.set(tint, { opacity: SITE.ptTint });
       html.classList.add('pt-arrived');   // the CSS cover hands over to the real sheets
@@ -468,10 +482,11 @@
     }
     return {
       leave(href) {
-        cover(() => { storage.set('dp:pt', 'sheets'); window.location.href = href; });
+        const direction = SITE.ptExit;
+        cover(() => { storage.set('dp:pt', direction); window.location.href = href; });
         layer.style.pointerEvents = 'auto';   // no clicks while leaving
       },
-      arrive: () => uncover(),
+      arrive: () => uncover(0.05, arrivalDirection === 'sheets' ? SITE.ptExit : arrivalDirection),
       /** panel G: play both halves on this page */
       preview() { cover(() => uncover(0.25)); }
     };
@@ -499,8 +514,7 @@
       });
     },
 
-    /** Shared-element leave: the focused image grows to fill the viewport,
-        then the project page opens with that same full-bleed image. */
+    /** Expand to the destination hero size, including the shorter mobile crop. */
     expand({ href, media, src, color, fade = [], imgScale = 1 }) {
       if (this.busy) return;
       this.busy = true;
@@ -508,6 +522,8 @@
       const r = media.getBoundingClientRect();
       const clone = document.createElement('div');
       clone.className = 'pt-clone';
+      document.body.appendChild(clone);
+      const heroHeight = clone.getBoundingClientRect().height;
       Object.assign(clone.style, {
         left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`,
         background: color || ''
@@ -515,7 +531,6 @@
       const shadeEl = media.querySelector('.gallery__shade');
       const shadeFrom = shadeEl ? getComputedStyle(shadeEl).opacity : 0;
       clone.innerHTML = `<img src="${src}" alt=""><span class="gallery__shade"></span>`;
-      document.body.appendChild(clone);
       gsap.set(media, { autoAlpha: 0 });
 
       const d = REDUCED ? 0 : 1.1;
@@ -524,7 +539,7 @@
       });
       tl.to(fade, { autoAlpha: 0, duration: REDUCED ? 0 : 0.45, ease: 'power2.out' }, 0)
         .to(clone, {
-          left: 0, top: 0, width: window.innerWidth, height: window.innerHeight,
+          left: 0, top: 0, width: window.innerWidth, height: heroHeight,
           duration: d, ease: 'custom-popup'
         }, 0.05)
         // end exactly like the project hero: image at scale 1, shade at 52%
