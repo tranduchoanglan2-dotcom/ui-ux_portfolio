@@ -252,6 +252,10 @@
       // "Wōrks" is split around the lilac bar: rebuild it as one word
       const wt = document.querySelector('.w-title__inner');
       if (wt) wt.innerHTML = 'D<span class="w-title__o">ự<span class="w-title__bar"></span></span> án';
+      // "My CV" opens the Vietnamese PDF
+      document.querySelectorAll('a[data-cv]').forEach((a) => {
+        a.setAttribute('href', a.getAttribute('href').replace(/-CV\.pdf$/, '-CV-VI.pdf'));
+      });
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
         acceptNode: (n) => (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement ? n.parentElement.tagName : '') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
       });

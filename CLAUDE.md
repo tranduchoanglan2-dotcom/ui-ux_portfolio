@@ -165,7 +165,8 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
   (17/12 phải kết nối lại).
 
 ## Còn trống / có thể làm tiếp
-- Chưa có trang My CV (`#cv` là placeholder). Link LinkedIn/Behance/Dribbble trong Let's talk là `#`.
+- Nút My CV mở PDF `assets/cv/Tran-Duc-Hoang-Lan-CV.pdf` (tab mới); bản VI thì `i18n.js` đổi sang
+  `-CV-VI.pdf` (21/12). Cập nhật CV = thay 2 file đó, giữ tên. Link LinkedIn/Behance/Dribbble trong Let's talk là `#`.
 - Ledger, Galerie (cover 01, ảnh 07) vẫn là tên/nội dung placeholder, chưa có case study.
   Winni: năm `2023` là đoán, timeline `—`.
 - Case study chỉ có bản 1920 trong Figma: trên điện thoại chữ trong ảnh rất nhỏ.
