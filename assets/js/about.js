@@ -56,7 +56,8 @@
   const uw = () => (window.innerWidth < 768 ? 1 : DP.clamp(window.innerWidth / 1440, 0.62, 1.6));
   const M = { s: 1, miniH: 0, viewH: 0, sliderH: 0, pad: 0, border: 1, off: null, y: null };
 
-  const limit = () => (DP.lenis ? DP.lenis.limit : Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+  const con = document.querySelector('.con');                    // the console under the column is not in the miniature
+  const limit = () => (DP.lenis ? DP.lenis.limit : Math.max(0, document.documentElement.scrollHeight - window.innerHeight)) - (con ? con.offsetHeight : 0);
   function progress() {
     const max = limit();
     if (max <= 0) return 0;

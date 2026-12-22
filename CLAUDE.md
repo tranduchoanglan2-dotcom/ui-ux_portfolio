@@ -43,7 +43,12 @@ vì sao code đang như vậy.
   - *Truy cập*: GoatCounter `tranduchoanglan2` (không cookie). `stats.js` gửi lượt xem + cú bấm;
     dashboard đọc API bằng khoá "Read statistics" người dùng tự dán, chỉ nằm trong localStorage
     `dp:stats-key`. **Khoá không bao giờ vào repo.** Tắt đo: `CONFIG.site = ''` trong `stats.js`.
-  - Thêm cú bấm mới: gọi `DP.stat('tên')`, rồi đặt tên tiếng Việt ở `eventName` trong `dashboard.js`.
+  - *Hành vi* (22/12): `stats.js` ghi mọi thứ khách làm vào trình duyệt của họ (`DP.Behavior`), và gửi sự kiện gộp
+    `step …` (phễu), `read <id> 25…100`, `time <phần> 3|15|60`, `rage <trang>`. Hiện ở 2 nơi: console công khai cuối
+    trang About (`console.js`, mỗi khách thấy chính mình; G › About · console để tắt hoặc đổi màu) và "Hành vi khách" trong `/stats`.
+    Đổi hoặc thêm section trên trang thì sửa `SECTIONS` (`stats.js`), `COLUMNS` (`console.js`), `PARTS` (`dashboard.js`).
+  - Thêm cú bấm mới: gọi `DP.stat('tên')`, rồi đặt tên tiếng Việt ở `eventName` trong `dashboard.js`
+    (và chữ trong nhật ký ở `note` của `stats.js`).
     Đổi cách chạy của preloader thì xem lại `timeShown` trong `measure.mjs` (mốc "Trang hiện ra").
 - **Netlify (dự phòng, project `dylan-tran-portfolio`)**: `python tools/make_dist.py` → kéo thả `dist/`
   vào https://app.netlify.com/projects/dylan-tran-portfolio/deploys. Connector Netlify upload
@@ -76,7 +81,8 @@ assets/js/i18n.js      EN/VI (thử nghiệm): từ điển VI, nút EN/VI, G �
 assets/js/case-studies.js  SINH RA bởi tools/slice_case_study.py — đừng sửa tay
 assets/js/connect.js   Panel "Let's talk" (mọi trang): nội dung trong TEMPLATE, mở bằng [data-connect]
 assets/js/lock.js      Dự án khoá (DP.Lock): hộp password / unavailable, icon ổ khoá trên card
-assets/js/stats.js     Đo truy cập GoatCounter, nạp async cuối mọi trang; DP.stat('tên')
+assets/js/stats.js     Đo truy cập GoatCounter + ghi hành vi (DP.Behavior), nạp async cuối mọi trang; DP.stat('tên')
+assets/js/console.js   Console "Your visit, measured" cuối trang About; CSS chung với /stats ở assets/css/console.css
 assets/js/core.js      window.DP: ease, cursor, Lenis, split line, preloader, chuyển trang
 assets/js/tuner.js     Panel G (lil-gui, chỉ tải khi bấm G lần đầu)
 assets/js/pixel.js     Bản Pixel: reveal ảnh bằng canvas + cover toàn màn hình
@@ -96,7 +102,7 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
 
 ## Kiến trúc
 - **Thứ tự script** trên mỗi trang: vendor → `data.js` → `i18n.js` → `core.js` → `tuner.js` → `pixel.js`
-  → `connect.js` → `lock.js` → script của trang (index.html / about.html: `avatar.js` ngay trước `home.js` / `about.js`; project.html: `data.js` + `i18n.js` nằm trong `<head>`;
+  → `connect.js` → `lock.js` → script của trang (index.html / about.html: `avatar.js` ngay trước `home.js` / `about.js`, `console.js` ngay sau `about.js`; project.html: `data.js` + `i18n.js` nằm trong `<head>`;
   thêm `case-studies.js` ngay trước `project.js`).
   `pixel.js`, `connect.js` và trang gọi `DP.createTuner`, nên `tuner.js` phải đứng trước.
 - **Case study**: `project.js` đọc `CASE_STUDIES[p.id]`; có → dựng lát `<picture>` (AVIF/WebP,
@@ -124,6 +130,7 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
   `dp:tuner:i18n` giữ cả ngôn ngữ đang chọn, `dp:tuner:site` giữ kiểu thanh cuộn;
   `dp:unlock` = { id: lock } các dự án đã nhập đúng password; `dp:nostats` = không đếm máy này,
   `dp:stats-key` = khoá đọc GoatCounter (chỉ trên máy Dylan). sessionStorage `dp:visit` = đã đếm khách này.
+  `dp:seen` (localStorage) và `dp:session` (sessionStorage) = nhật ký hành vi của khách, chỉ nằm trên máy họ.
 - **Panel**: `DP.createTuner({ id, title, config, build(folder, apply), apply, first })` —
   một panel mỗi trang, mỗi module một section, có Copy JSON / Reset.
 - **Chuyển trang**: link nội bộ bị chặn trong `core.js` → `Transition.leave` (fade; bản Pixel
@@ -189,7 +196,8 @@ File key `VDWBh0JECKsjDhMlxzqiOV` ("Cá nhân mSeller").
 - Thử nghiệm đang bật mặc định, tắt được: khung ảnh Other projects chạy theo chuột
   (`works.js` → `followMouse`), kiểu Mask cho ảnh Other projects (`revealStyle`), Other projects trên
   mobile có thumbnail (`mobileLayout: 'thumbs'`, 19/12; `'list'` = bản cũ), nút EN/VI
-  (G › Language), thanh cuộn overlay (G › Site), pill gợi ý homepage (G › Home · slider).
+  (G › Language), thanh cuộn overlay (G › Site), pill gợi ý homepage (G › Home · slider),
+  console cuối trang About (G › About · console, `show`).
 - Thử nghiệm có sẵn nhưng TẮT mặc định (15/12): chuyển trang kiểu Let's talk (`SITE.transition`
   'sheets', G › Site › Page transition; bản Pixel vẫn ô vuông), pill căn giữa con trỏ
   (`SITE.pillAlign` 'center', chấm ẩn khi pill hiện), cursor dạng pill trên ảnh homepage

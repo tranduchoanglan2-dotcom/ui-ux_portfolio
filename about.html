@@ -184,6 +184,15 @@
     </div>
   </main>
 
+  <!-- Console: what this visitor did on the site, live, from their own browser (console.js; G › About · console) -->
+  <link rel="stylesheet" href="assets/css/console.css">
+  <section class="con" aria-labelledby="con-title" data-intro>
+    <div class="con__head">
+      <h2 class="ab-big" id="con-title" data-reveal="lines">Your visit, measured</h2>
+      <p class="con__lead" data-reveal="lines">The pages you opened, where you paused and what you clicked, updated live. This log stays in your browser. All I receive is anonymous totals, without cookies.</p>
+    </div>
+  </section>
+
   <footer class="ab-foot">
     <p>© 2026 Dylan Tran · Product designer, Hanoi</p>
     <a class="ab-foot__top" href="#top">Back to top ↑</a>
@@ -203,6 +212,7 @@
   <script src="assets/js/lock.js"></script>  <!-- locked projects: password / unavailable dialog -->
   <script src="assets/js/avatar.js"></script>  <!-- avatar: pixel art → photo on hover (before about.js copies the column into the minimap) -->
   <script src="assets/js/about.js"></script>
+  <script src="assets/js/console.js"></script>  <!-- "Your visit, measured": the visitor's own log -->
   <script src="assets/js/stats.js" async></script>  <!-- visitor numbers for /stats (GoatCounter, no cookies) -->
 </body>
 </html>

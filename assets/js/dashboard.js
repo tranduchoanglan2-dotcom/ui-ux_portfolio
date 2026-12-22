@@ -5,6 +5,9 @@
    • Visitors: read live from GoatCounter with a read-only key that stays in
      this browser (localStorage dp:stats-key). It is never sent anywhere else
      and must never go in the repo.
+   • "Hành vi khách": the same shape as the console on About, but for every
+     visitor: "step", "read" and "time" events from stats.js, plus GoatCounter's
+     counts per hour (it keeps totals, not single visitors).
    • Every number on the page is measured; what is missing says so.
    ========================================================================== */
 (() => {
@@ -488,7 +491,7 @@
         }, `${d} ngày`))),
         mine,
         h('a', { href: GOAT, target: '_blank', rel: 'noopener' }, 'Mở GoatCounter ↗'),
-        h('button', { type: 'button', class: 'st-text', onclick: () => { storage.set(KEY, null); $('visits').hidden = true; renderConnect(); } }, 'Quên khoá trên máy này')));
+        h('button', { type: 'button', class: 'st-text', onclick: () => { storage.set(KEY, null); $('visits').hidden = true; renderConnect(); renderBehavior(null); } }, 'Quên khoá trên máy này')));
       return;
     }
     $('visits').hidden = true;
@@ -518,12 +521,64 @@
     return {
       cv: rest === 'vi' ? 'Mở CV tiếng Việt' : 'Mở CV tiếng Anh', 'lets-talk': 'Mở Let’s talk',
       email: rest === 'copy' ? 'Chép email' : 'Mở app email', lang: rest === 'vi' ? 'Chuyển sang tiếng Việt' : 'Chuyển sang tiếng Anh',
-      unlock: `Mở khoá ${titles[rest] || rest}`, link: `Bấm link ${rest}`
+      unlock: `Mở khoá ${titles[rest] || rest}`, link: `Bấm link ${rest}`, rage: `Bấm dồn dập ở ${pageName(rest || '/')}`,
+      read: String(rest).replace(/^(.+) (\d+)$/, (m, id, n) => `Đọc ${titles[id] || id} ${n === '100' ? 'tới hết' : `tới ${n}%`}`)
     }[kind] || path;
   };
   const region = (() => { try { return new Intl.DisplayNames('vi', { type: 'region' }); } catch (e) { return null; } })();
   const country = (x) => { try { return (/^[A-Z]{2}$/.test(x.id) && region && region.of(x.id)) || x.name || 'Không rõ'; } catch (e) { return x.name; } };
   const SIZES = { phone: 'Điện thoại', tablet: 'Máy tính bảng', desktop: 'Máy tính', desktophd: 'Máy tính màn hình lớn' };
+
+  /* ---------- Behaviour, all visitors ---------- */
+  const STEPS = [['step project', 'Mở một dự án'], ['step read', 'Đọc quá nửa case study'], ['step cv', 'Mở CV'], ['step talk', 'Mở Let’s talk'], ['step email', 'Lấy email']];
+  const PARTS = [['home', 'Trang chủ'], ['works', 'Works'], ['others', 'Dự án khác'], ['case', 'Case study'], ['intro', 'About'], ['certs', 'Chứng chỉ'],
+    ['skills', 'Kỹ năng'], ['exp', 'Kinh nghiệm'], ['tools', 'Công cụ'], ['console', 'Console'], ['talk', 'Let’s talk']];
+  const LEVELS_TIME = [[3, 'Lướt qua, 3 tới 15 giây'], [15, 'Đọc, 15 giây tới 1 phút'], [60, 'Xem kỹ, trên 1 phút']];
+  const heading = (text) => h('h3', { class: 'cs__title' }, `[ ${text} ]`);
+  const none = (text) => h('p', { class: 'cs__none' }, text);
+  function renderBehavior(hits) {
+    const box = $('behavior');
+    if (!hits) { box.replaceChildren(empty('Hiện sau khi bạn dán khoá GoatCounter ở phần Truy cập.')); return; }
+    const by = new Map(hits.map((x) => [x.path, x.count]));
+    const n = (path) => by.get(path) || 0;
+    const people = n('visit');
+    const pct = (part, whole) => (whole ? Math.min(100, Math.round(part / whole * 100)) : 0);
+    const later = 'Chưa có số. Mục này chỉ ghi từ khi bản mới lên live.';
+
+    const funnel = people ? h('ul', { class: 'cs-rows cs-funnel' }, [['visit', 'Vào site'], ...STEPS].map(([path, name]) => h('li', null,
+      h('span', null, name), h('i', null, h('b', { style: `width:${pct(n(path), people)}%` })), h('em', null, int(n(path))), h('em', null, `${pct(n(path), people)}%`)))) : none(later);
+
+    const opened = Object.entries(titles).map(([id, title]) => [id, title, n(`/works/${id}`)]).filter((x) => x[2]).sort((a, b) => b[2] - a[2]);
+    const cell = (v) => h('em', { class: v ? `is-${Math.min(4, Math.floor(v / 25) + 1)}` : '' }, `${v}%`);
+    const reading = opened.length ? h('div', { class: 'cs-read' }, ['', 'Mở', '25%', '50%', '75%', 'Hết'].map((t) => h('span', { class: 'is-head' }, t)),
+      opened.map(([id, title, all]) => [h('span', { title }, title), h('em', null, int(all)), [25, 50, 75, 100].map((d) => cell(pct(n(`read ${id} ${d}`), all)))])) : none(later);
+
+    const recent = hits.filter((x) => !/^(visit$|vitals |step |time )/.test(x.path)).flatMap((x) => (x.stats || []).flatMap((d) => (d.hourly || []).map((c, hour) => [d.day, hour, x, c]).filter((e) => e[3] > 0)))
+      .sort((a, b) => (a[0] === b[0] ? b[1] - a[1] : a[0] < b[0] ? 1 : -1)).slice(0, 18);
+    const stream = recent.length ? h('ul', { class: 'cs-rows' }, recent.map(([day, hour, x, c]) => h('li', { class: /^rage /.test(x.path) ? 'is-alert' : '' },
+      h('time', null, `${day.slice(8)}/${day.slice(5, 7)} ${String(hour).padStart(2, '0')}:00`), h('i', { 'aria-hidden': 'true' }, '›'), h('span', null, `${x.event ? eventName(x.path) : `Xem ${pageName(x.path)}`}${c > 1 ? ` ×${int(c)}` : ''}`)))) : none('Chưa có sự kiện nào.');
+
+    const parts = PARTS.map(([id, name]) => { const [a, b, c] = LEVELS_TIME.map(([t]) => n(`time ${id} ${t}`)); return [name, a, [Math.max(0, a - b), Math.max(0, b - c), c]]; });
+    const top = Math.max(...parts.map((x) => x[1]), 1);
+    const columnsOf = parts.map(([name, all, split]) => {
+      const li = h('li', { class: all ? '' : 'is-zero', tabindex: 0, 'aria-label': `${name}: ${all} khách. ${LEVELS_TIME.map((l, i) => `${l[1]}: ${split[i]}`).join('. ')}` },
+        h('b', null, int(all)), h('i', { class: all ? 'is-split' : '', style: `--v:${(all / top).toFixed(3)}` }, all > 0 && LEVELS_TIME.map(([t], i) => [t, split[i]]).reverse().filter((x) => x[1]).map(([t, v]) => h('u', { class: `cs-l${t}`, style: `flex:${v} 1 0` }))), h('span', null, name));
+      hover(li, name, LEVELS_TIME.map((l, i) => [l[1], int(split[i])]));
+      return li;
+    });
+
+    box.replaceChildren(h('div', { class: 'cs cs--all' },
+      h('div', { class: 'cs__bar' }, h('span', null, `Mọi khách, ${state.days} ngày qua`), h('span', null, `${int(people)} khách`)),
+      h('div', { class: 'cs__grid' },
+        h('div', { class: 'cs__col' },
+          h('div', { class: 'cs__panel' }, heading('PHỄU'), h('p', { class: 'cs__note' }, 'Phần trăm tính trên số khách vào site. Khách có thể bỏ bước, ví dụ mở CV mà không xem dự án.'), funnel),
+          h('div', { class: 'cs__panel' }, heading('ĐỌC CASE STUDY TỚI ĐÂU'), h('p', { class: 'cs__note' }, 'Phần trăm tính trên số khách đã mở dự án đó.'), reading)),
+        h('div', { class: 'cs__col' },
+          h('div', { class: 'cs__panel' }, heading('MỚI NHẤT, THEO GIỜ'), h('p', { class: 'cs__note' }, 'GoatCounter gộp theo giờ, không cho xem từng khách.'), stream))),
+      h('div', { class: 'cs__panel' }, heading('KHÁCH DỪNG Ở ĐÂU'),
+        h('p', { class: 'cs__note' }, 'Số khách dừng từ 3 giây ở mỗi phần. Chỉ tính lúc tab đang mở và khách còn thao tác.'),
+        parts.some((x) => x[1]) ? [h('div', { class: 'cs-legend' }, LEVELS_TIME.map(([t, name]) => h('span', null, h('i', { class: `cs-l${t}` }), name))), h('ul', { class: 'cs-cols' }, columnsOf)] : none(later))));
+  }
 
   let loading = 0;
   async function loadVisits() {
@@ -553,8 +608,9 @@
       if (mineNow !== loading) return;   // another range was picked meanwhile
       box.hidden = false;
       box.replaceChildren(...visitParts(data));
+      renderBehavior(hits);
     } catch (error) {
-      if (mineNow === loading) renderConnect(error.message);
+      if (mineNow === loading) { renderConnect(error.message); renderBehavior(null); }
     } finally {
       if (mineNow === loading) box.classList.remove('is-loading');
     }
@@ -564,7 +620,7 @@
     if (!hits.length) return [empty(`Chưa có lượt nào trong ${state.days} ngày qua. Số sẽ hiện khi site bản mới lên mạng và có khách vào.`)];
     const sum = (list) => list.reduce((a, x) => a + x.count, 0);
     const pages = hits.filter((x) => !x.event);
-    const events = hits.filter((x) => x.event && !/^(visit$|vitals )/.test(x.path));
+    const events = hits.filter((x) => x.event && !/^(visit$|vitals |step |time |read )/.test(x.path));
     const people = sum(visits);
     const count = (re) => sum(events.filter((x) => re.test(x.path)));
     const share = (n) => (people ? `${nf().format(n / people * 100)}% khách` : null);
@@ -661,6 +717,7 @@
 
   renderHelp();
   renderConnect();
+  renderBehavior(null);
   loadSpeed();
   loadVisits();
 })();

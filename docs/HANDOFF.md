@@ -511,6 +511,34 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
   duyệt bằng `user_agent=` thì lúc rời trang tên thật "HeadlessChrome" lộ ra và `vitals` không gửi:
   dùng `--user-agent=` khi mở trình duyệt.
 
+## 23. Console hành vi: cuối trang About + /stats (22/12)
+- **Yêu cầu**: muốn có phần analytic như "Demo console" ở https://uxcamp.vn/applied-ux-analytic/index.html.
+  Console đó chỉ ghi hành vi của chính người đang xem vào localStorage, chủ trang không thấy khách khác. Người dùng chọn
+  **cả hai**: console công khai trên site, và bản gộp mọi khách trong `/stats`.
+- **Bộ ghi** nằm trong `stats.js` (`DP.Behavior`), chạy trên 4 trang, mỗi giây một nhịp:
+  - "Đang xem phần nào" = phần nằm giữa màn hình (trang mẫu tính mọi phần hiện từ 20%, nên cộng giờ hai lần).
+  - Chỉ cộng giờ khi tab đang mở, preloader đã xong và khách thao tác trong 20 giây gần nhất (trang mẫu là 5 giây, quá
+    ngắn khi đọc case study). Let's talk đang mở thì giờ tính cho Let's talk.
+  - Case study đo theo lát ảnh (lát chưa tải thì chưa có chiều cao), chỉ khi dự án không bị khoá.
+  - `dp:seen` = mọi lần vào trên trình duyệt đó, `dp:session` = tab này (60 sự kiện gần nhất). Hai thứ này không gửi đi đâu.
+- **Gửi về GoatCounter** (mỗi tab một lần cho mỗi tên): `step project|read|cv|talk|email`, `read <id> 25|50|75|100`,
+  `time <phần> 3|15|60`, `rage <trang>`. GoatCounter chỉ đếm được lượt, không nhận con số, nên thời gian phải chia mức.
+  Các lượt gửi cách nhau 0,3 giây vì GoatCounter giới hạn 4 lượt/giây; rời trang thì gửi nốt.
+- **Console trên About** (`console.js`, `console.css`): 5 ô như trang mẫu (overall, this session, time per section, event
+  stream, funnel), viền và nền theo hộp minimap. Tên chỉ số giữ tiếng Anh ở cả hai ngôn ngữ vì đọc như tên sự kiện;
+  tiêu đề, đoạn dẫn và nút "Clear my data" có bản VI. Chỉ vẽ khi console ở trong màn hình. Font mono của máy, không tải thêm.
+  G › About · console: bật/tắt, màu sáng/tối, số giây thì tính là idle. Tắt = trang About như cũ.
+  Minimap vẫn chỉ tính cột nội dung (`limit()` trong `about.js` trừ chiều cao console).
+- **`/stats` › Hành vi khách**: phễu, đọc case study tới đâu, khách dừng ở đâu, sự kiện mới nhất. GoatCounter gộp theo giờ
+  nên không xem được từng khách; giờ theo múi giờ đặt trong tài khoản GoatCounter.
+- **Chưa thử với API GoatCounter thật** (cần khoá của người dùng), mới thử bằng dữ liệu giả lập.
+- **Đã thử** (Chrome ẩn, chặn mọi lượt gửi): bản gốc, Pixel, 820 và 375, EN/VI, màu tối, tắt console, `stats.js` bị chặn,
+  dự án khoá (chỉ tính sau khi đúng password), idle rồi quay lại, 5 cú bấm nhanh, xoá dữ liệu. Không lỗi console.
+- **Tốc độ không đổi** (Lighthouse điện thoại, đo xen kẽ với bản live, HTTP/2 + gzip): About 4 lượt, điểm giữa đều 100, LCP 2.029 và
+  2.038 ms; Home 3 lượt, điểm giữa đều 100, LCP 1.253 và 1.252 ms. `stats.js` nặng 5,5 KB (trước là 2,4 KB), `console.js` + `console.css` 6 KB, chỉ ở About.
+- Lỗi đã gặp: cột biểu đồ cao lên sau khi vẽ làm trang dài thêm 139px lúc đang cuộn → chừa sẵn chỗ cho cột cao nhất.
+  Ký tự `√` vỡ hình trong Cascadia Mono → dùng `[x]`.
+
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
 rê chuột tới item, chụp màn hình, so cạnh nhau với ảnh chụp Figma (`get_screenshot`), đọc

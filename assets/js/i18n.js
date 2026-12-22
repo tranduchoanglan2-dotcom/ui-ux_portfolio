@@ -208,6 +208,12 @@
     'Hover around': 'Rê chuột quanh đây',
     'Move to explore': 'Di chuột để khám phá',
     'Hover to browse projects': 'Rê chuột để xem dự án',
+    // about: console.js
+    'Your visit, measured': 'Lượt ghé thăm của bạn, bằng số',
+    'The pages you opened, where you paused and what you clicked, updated live. This log stays in your browser. All I receive is anonymous totals, without cookies.':
+      'Bạn đã mở trang nào, dừng ở đâu và bấm gì, cập nhật trực tiếp. Nhật ký này nằm trong trình duyệt của bạn. Tôi chỉ nhận số tổng ẩn danh, không dùng cookie.',
+    'Clear my data': 'Xoá dữ liệu',
+    'The recorder did not load. A content blocker may have stopped it.': 'Bộ ghi không tải được. Có thể trình chặn nội dung đã chặn nó.',
     // lock.js: password / unavailable dialog
     'Password protected': 'Cần mật khẩu',
     'Unavailable': 'Chưa công khai',
