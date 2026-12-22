@@ -10,7 +10,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / 'dist'
-PAGES = ['index.html', 'works.html', 'project.html', 'about.html', 'pixel.html']
+PAGES = ['index.html', 'works.html', 'project.html', 'about.html', 'pixel.html', 'stats.html']
 ACCESS = ('public', 'unavailable', 'password')
 
 
@@ -138,7 +138,7 @@ def build():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / 'assets', DIST / 'assets')
-    for filename in ('home.js', 'works.js', 'connect.js', 'project.js', 'tuner.js'):
+    for filename in ('home.js', 'works.js', 'connect.js', 'project.js', 'tuner.js', 'dashboard.js'):
         path = DIST / 'assets/js' / filename
         path.write_text(public_links(path.read_text(encoding='utf8')), encoding='utf8')
     (DIST / 'assets/js/data.js').write_text(script, encoding='utf8')

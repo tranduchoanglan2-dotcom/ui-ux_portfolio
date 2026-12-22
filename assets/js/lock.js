@@ -210,7 +210,7 @@
     checking = false;
     if (!isOpen) return;
     if (hash && hash === current.lock) {
-      if (current.id !== 'preview') remember(current);
+      if (current.id !== 'preview') { remember(current); if (DP.stat) DP.stat('unlock ' + current.id); }
       const go = opts.onUnlock;
       close();
       if (go) go();

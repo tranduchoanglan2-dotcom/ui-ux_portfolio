@@ -473,6 +473,44 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
   có link. `'list'` = layout cũ. Ảnh thumbnail `loading=lazy` và `display: none` từ 768px, nên desktop
   không tải thêm gì. Hàng lưới `auto auto 1fr` + `align-items: start` để dòng chữ ngắn không bị giãn.
 
+## 22. Dashboard /stats: tốc độ + truy cập (22/12)
+- **Yêu cầu**: một trang theo dõi "performance" của dylantran.me, càng chi tiết càng tốt. Người dùng chọn:
+  link ẩn `/stats` (tốc độ ai có link cũng xem được, số truy cập chỉ hiện trên máy có khoá),
+  GoatCounter cho phần truy cập, cho cài tạm Lighthouse để đo.
+- **Vì sao chọn vậy** (tra tài liệu chính thức 22/12):
+  - PageSpeed Insights API không có key thì báo hết lượt (429); CrUX cần key và chỉ có dữ liệu cho site đủ
+    đông. Lighthouse 13.9.1 trên GitHub Actions không cần tài khoản và miễn phí với repo public.
+  - GoatCounter: miễn phí cho site cá nhân, không cookie, có đếm cú bấm, API đọc được từ trình duyệt
+    (CORS `*`) nên số truy cập không phải nằm trong repo public. Umami gói miễn phí không có API,
+    Plausible không có gói miễn phí, Cloudflare Web Analytics chưa có đếm cú bấm, GA4 dùng cookie.
+- **Tốc độ**: `measure.yml` chia 4 máy, mỗi trang × điện thoại/máy tính đo 3 lần, lấy lần ở giữa; job `save`
+  cộng vào `speed.json` ở nhánh `metrics` (tối đa 500 lần). Push bằng GITHUB_TOKEN không kích hoạt deploy.
+  Dự án khoá hoặc ẩn không được đo. Repo public 60 ngày không hoạt động thì GitHub tắt lịch hằng ngày;
+  dashboard báo khi số đo cũ hơn 3 ngày.
+- **"Trang hiện ra"** là chỉ số tự thêm: từ lúc mở tới khi preloader biến mất, trên mạng và CPU chậm như
+  Lighthouse giả lập. Lý do: Lighthouse lấy số đếm của preloader làm LCP nên chấm 94 đến 100 điểm, trong
+  khi khách vào lần đầu bằng điện thoại mạng chậm chờ 6,4 đến 11,1 giây (preloader chờ ảnh, tối đa 6 giây).
+  `html.is-ready` không dùng được: ở Home nó bật *trước* khi preloader chạy.
+- **Truy cập** (`stats.js`, tự viết, không tải script ngoài): `visit` mỗi tab một lần (GoatCounter chỉ đếm khách
+  theo trang, nên sự kiện này đại diện cho khách; quốc gia, nguồn, thiết bị lọc theo nó), `cv en|vi`,
+  `lets-talk`, `email copy|app`, `lang en|vi`, `unlock <id>`, `link <host>`, và `vitals <trang> lcp-… inp-… cls-…`
+  (tốc độ của khách thật, xếp mức theo ngưỡng Google). Không đếm: robot, Lighthouse, localhost,
+  máy có `dp:nostats`. Link gửi đi kèm `?ref=ten` thì thấy ở "Khách đến từ đâu".
+- API GoatCounter tách danh sách theo cả dấu cách: lọc bằng `path_id`, đừng dùng tên. Tối đa 4 lượt gọi/giây.
+- **Số đo đầu tiên** (22/12, bản `c6237ca`, 8 trang × 2 thiết bị × 3 lần). Chưa sửa gì, đây là việc có thể làm tiếp:
+  - "Trang hiện ra" trên điện thoại: Home 11,1s, Works 10,2s, Winni 8,4s, các trang còn lại 6,4 đến 6,8s; máy tính 3,6 đến 3,7s.
+  - `assets/img/Frame 2147260608.png` (cover Mass&Matter) nặng 723 KB, chuyển WebP bớt được khoảng 710 KB.
+  - `/works/<id>` bị GitHub Pages chuyển sang `/works/<id>/`, mất thêm một vòng đi về (khoảng 0,4s trên mạng chậm).
+  - Trang dự án chưa có `<meta name="description">`; Works có chữ thiếu tương phản; About có `aria-label` do
+    SplitText gắn vào p/dt/dd và `span.ab-rule` nằm trong `<dl>`.
+- **Site không chậm đi**: bản cũ và mới đo xen kẽ 6 lượt trên server HTTP/2 + gzip (như GitHub Pages) đều 100 điểm,
+  LCP 1.244 và 1.237 ms; `stats.js` chạy khoảng 10 ms trên CPU chậm 4 lần. Đừng so bằng `python -m http.server`: nó là
+  HTTP/1.1 nên thêm một file nhỏ cũng tụt 3 điểm, số đó không đúng với site thật.
+- **Đã thử** bằng Chrome ẩn, mọi yêu cầu tới GoatCounter bị chặn lại ở máy: bản gốc + Pixel gửi đúng sự kiện,
+  không lỗi console; ảnh chụp site cũ và mới như nhau; dashboard 1440 và 375. Playwright giả tên trình
+  duyệt bằng `user_agent=` thì lúc rời trang tên thật "HeadlessChrome" lộ ra và `vitals` không gửi:
+  dùng `--user-agent=` khi mở trình duyệt.
+
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
 rê chuột tới item, chụp màn hình, so cạnh nhau với ảnh chụp Figma (`get_screenshot`), đọc

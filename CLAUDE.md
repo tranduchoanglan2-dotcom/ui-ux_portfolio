@@ -35,6 +35,16 @@ vì sao code đang như vậy.
   `git pull` trước khi sửa. `make_dist.py` kiểm tra các file đó rồi sinh `data.js` cho dist;
   `assets/js/data.js` trong repo chỉ dùng khi mở thẳng file, có thể cũ hơn site thật.
   Field mới trong JSON → thêm vào `.pages.yml` (có `description` để giải thích).
+- **Dashboard theo dõi `/stats`** (22/12, `stats.html`, link ẩn + noindex, chỉ tiếng Việt):
+  - *Tốc độ*: `.github/workflows/measure.yml` chạy Lighthouse sau mỗi deploy + 03:17 mỗi ngày, lưu
+    `speed.json` ở nhánh **`metrics`** (không merge vào main, không sửa tay). `assets/stats/speed.json`
+    chỉ là số đo đầu tiên trên máy Dylan, dùng khi chưa đọc được nhánh đó.
+    Đo trên máy: xem đầu file `tools/measure.mjs` (cần `LH_DIR`; trong Git Bash thêm `MSYS_NO_PATHCONV=1`).
+  - *Truy cập*: GoatCounter `tranduchoanglan2` (không cookie). `stats.js` gửi lượt xem + cú bấm;
+    dashboard đọc API bằng khoá "Read statistics" người dùng tự dán, chỉ nằm trong localStorage
+    `dp:stats-key`. **Khoá không bao giờ vào repo.** Tắt đo: `CONFIG.site = ''` trong `stats.js`.
+  - Thêm cú bấm mới: gọi `DP.stat('tên')`, rồi đặt tên tiếng Việt ở `eventName` trong `dashboard.js`.
+    Đổi cách chạy của preloader thì xem lại `timeShown` trong `measure.mjs` (mốc "Trang hiện ra").
 - **Netlify (dự phòng, project `dylan-tran-portfolio`)**: `python tools/make_dist.py` → kéo thả `dist/`
   vào https://app.netlify.com/projects/dylan-tran-portfolio/deploys. Connector Netlify upload
   zip một lần nên hỏng với site ~50MB (lỗi 500) — đừng thử lại cách đó.
@@ -58,6 +68,7 @@ index.html      Homepage: hero + slider (home.js)
 works.html      Works: grid case study + list Other projects (works.js)
 project.html    Chi tiết dự án, ?p=<id> (project.js): hero cover + case study Figma dạng lát ảnh
 about.html      About: cột nội dung + minimap kiểu code editor bên trái (about.js)
+stats.html      Dashboard /stats (dashboard.js + stats.css); không dùng core.js / GSAP
 pixel.html      Lối vào bản Pixel (đặt dp:fx rồi chuyển sang index.html?fx=pixel)
 assets/css/style.css   Toàn bộ CSS (token, home, works, project, panel, pixel)
 assets/js/data.js      PROJECTS (slider + grid nếu featured) và OTHER_PROJECTS (list)
@@ -65,6 +76,7 @@ assets/js/i18n.js      EN/VI (thử nghiệm): từ điển VI, nút EN/VI, G �
 assets/js/case-studies.js  SINH RA bởi tools/slice_case_study.py — đừng sửa tay
 assets/js/connect.js   Panel "Let's talk" (mọi trang): nội dung trong TEMPLATE, mở bằng [data-connect]
 assets/js/lock.js      Dự án khoá (DP.Lock): hộp password / unavailable, icon ổ khoá trên card
+assets/js/stats.js     Đo truy cập GoatCounter, nạp async cuối mọi trang; DP.stat('tên')
 assets/js/core.js      window.DP: ease, cursor, Lenis, split line, preloader, chuyển trang
 assets/js/tuner.js     Panel G (lil-gui, chỉ tải khi bấm G lần đầu)
 assets/js/pixel.js     Bản Pixel: reveal ảnh bằng canvas + cover toàn màn hình
@@ -78,6 +90,7 @@ assets/img/     covers/cover-01…06.webp (+ .jpg gốc; 331:243, ảnh thật t
                 other/other-*.webp (9 dự án thật, Figma 3370:117874, 1212×948; khung preview 448:337 cắt ~2% trên/dưới);
                 project-01…07.jpg, other/other-*.jpg (list cũ, không còn dùng) — placeholder
 assets/case/<id>/  Lát case study <nn>-<960|1440|1920|2880>.avif|webp (vime, mseller, locapay, kept, winni)
+tools/measure.mjs  Lighthouse → speed.json (measure | merge), chạy trong workflow measure.yml
 tools/          slice_case_study.py + case-studies.json (band Figma → lát ảnh + manifest, alt text)
 ```
 
@@ -109,7 +122,8 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
   chuyển trang "sheets" → inline script `<head>` thêm `pt-in`, trang mới bắt đầu bị phủ).
   **localStorage**: `dp:tuner:<id>` = giá trị đã chỉnh trong panel (ghi đè `CONFIG` trên máy đó);
   `dp:tuner:i18n` giữ cả ngôn ngữ đang chọn, `dp:tuner:site` giữ kiểu thanh cuộn;
-  `dp:unlock` = { id: lock } các dự án đã nhập đúng password.
+  `dp:unlock` = { id: lock } các dự án đã nhập đúng password; `dp:nostats` = không đếm máy này,
+  `dp:stats-key` = khoá đọc GoatCounter (chỉ trên máy Dylan). sessionStorage `dp:visit` = đã đếm khách này.
 - **Panel**: `DP.createTuner({ id, title, config, build(folder, apply), apply, first })` —
   một panel mỗi trang, mỗi module một section, có Copy JSON / Reset.
 - **Chuyển trang**: link nội bộ bị chặn trong `core.js` → `Transition.leave` (fade; bản Pixel

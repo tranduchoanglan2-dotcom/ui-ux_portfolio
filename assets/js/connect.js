@@ -369,6 +369,7 @@
     if (isOpen) return;
     build();
     isOpen = true;
+    if (DP.stat) DP.stat('lets-talk');
     trigger = document.activeElement;
 
     // the mobile menu steps aside first

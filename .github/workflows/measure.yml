@@ -1,0 +1,78 @@
+# Đo tốc độ dylantran.me bằng Lighthouse: sau mỗi lần deploy xong và mỗi ngày một lần.
+# Kết quả nằm ở speed.json trên nhánh `metrics` (không đụng main, không gây deploy);
+# trang /stats đọc thẳng file đó. Đo tay: tab Actions → "Measure speed" → Run workflow.
+# GitHub tự tắt lịch chạy hằng ngày nếu repo 60 ngày không có hoạt động: vào tab Actions bật lại.
+name: Measure speed
+
+on:
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    types: [completed]
+  schedule:
+    - cron: '17 20 * * *'   # 03:17 giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Nhiều lần lưu CMS liên tiếp: chỉ đo bản mới nhất.
+concurrency:
+  group: measure
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]   # mỗi phần một máy riêng, nên chạy song song không làm sai số đo
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install Lighthouse
+        run: npm install --prefix "$RUNNER_TEMP/lh" --no-audit --no-fund lighthouse@13.9.1
+      - name: Measure
+        run: LH_DIR="$RUNNER_TEMP/lh" node tools/measure.mjs measure --shard ${{ matrix.shard }}/4 --out part-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.shard }}
+          path: part-${{ matrix.shard }}.json
+          retention-days: 7
+
+  save:
+    needs: measure
+    # Một phần lỗi thì vẫn lưu các trang đo được; phần thiếu hiện "chưa đo" trên /stats.
+    if: ${{ !cancelled() && needs.measure.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      SITE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      SITE_MESSAGE: ${{ github.event.workflow_run.head_commit.message || github.event.head_commit.message }}
+      SITE_TRIGGER: ${{ github.event_name == 'workflow_run' && 'deploy' || github.event_name == 'schedule' && 'daily' || 'manual' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          path: parts
+          merge-multiple: true
+      - name: Save to the metrics branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/metrics; then
+            git fetch --depth 1 origin +refs/heads/metrics:refs/remotes/origin/metrics
+            git worktree add -B metrics metrics origin/metrics
+          else
+            git worktree add --orphan -b metrics metrics   # lần đầu tiên: nhánh trống
+          fi
+          if [ -z "$SITE_MESSAGE" ]; then export SITE_MESSAGE="$(git log -1 --format=%s "$SITE_SHA" 2>/dev/null)"; fi
+          node tools/measure.mjs merge --into metrics/speed.json parts/*.json
+          cd metrics
+          git add speed.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Speed of ${SITE_SHA:0:7} ($SITE_TRIGGER)"
+          git push origin metrics

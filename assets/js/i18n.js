@@ -274,6 +274,7 @@
     store.set({ ...saved(), lang: l });
     const url = window.location.pathname + window.location.search.replace(/([?&])lang=(en|vi)&?/, '$1').replace(/[?&]$/, '');
     const DP = window.DP;
+    if (DP && DP.stat) DP.stat('lang ' + l);
     if (DP && DP.Transition && !DP.REDUCED) DP.Transition.leave(url);
     else window.location.href = url;
   };

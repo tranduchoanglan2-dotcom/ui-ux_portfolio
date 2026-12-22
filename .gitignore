@@ -1,6 +1,9 @@
 # Sinh ra bởi tools/make_dist.py (bản để kéo thả lên Netlify) - không sửa tay, không commit
 dist/
 
+# Lighthouse cài tạm để chạy tools/measure.mjs
+node_modules/
+
 # Python
 __pycache__/
 *.pyc

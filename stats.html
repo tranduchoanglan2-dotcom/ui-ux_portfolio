@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theo dõi site - Dylan Portfolio</title>
+  <!-- Link ẩn: không có trang nào dẫn tới đây, và Google không lập chỉ mục -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F8F6F4">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/stats.css">
+</head>
+<body class="st">
+  <header class="st-top">
+    <a class="st-logo" href="index.html">Dylan Portfolio</a>
+    <nav class="st-nav" aria-label="Các phần">
+      <a href="#toc-do">Tốc độ</a>
+      <a href="#viec-nen-lam">Việc nên làm</a>
+      <a href="#truy-cap">Truy cập</a>
+      <a href="#giai-thich">Giải thích</a>
+    </nav>
+  </header>
+
+  <main class="st-main">
+    <section class="st-hero">
+      <h1>Theo dõi dylantran.me</h1>
+      <p class="st-lead" id="lead">Đang tải số đo…</p>
+      <p class="st-meta" id="meta"></p>
+    </section>
+
+    <section class="st-sec" id="toc-do" aria-labelledby="h-speed">
+      <h2 id="h-speed">Tốc độ</h2>
+      <div id="speed" hidden>
+        <div class="st-filters">
+          <label class="st-field">Trang <select id="f-page"></select></label>
+          <div class="st-seg" id="f-device" role="group" aria-label="Thiết bị">
+            <button type="button" data-v="mobile">Điện thoại</button>
+            <button type="button" data-v="desktop">Máy tính</button>
+          </div>
+          <label class="st-field">Chỉ số trên biểu đồ <select id="f-metric"></select></label>
+        </div>
+        <div class="st-scores" id="scores"></div>
+        <div class="st-tiles" id="tiles"></div>
+        <div class="st-two">
+          <figure class="st-fig" id="trend"></figure>
+          <figure class="st-fig" id="compare"></figure>
+        </div>
+        <figure class="st-fig" id="pages"></figure>
+        <div class="st-two">
+          <figure class="st-fig" id="types"></figure>
+          <figure class="st-fig" id="heavy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-sec" id="viec-nen-lam" aria-labelledby="h-todo">
+      <h2 id="h-todo">Việc nên làm</h2>
+      <p class="st-note">Gộp từ mọi trang, xếp theo mức khách cảm nhận được.</p>
+      <div class="st-todo" id="todo"></div>
+    </section>
+
+    <section class="st-sec" id="truy-cap" aria-labelledby="h-visits">
+      <h2 id="h-visits">Truy cập</h2>
+      <div id="connect"></div>
+      <div id="visits" hidden></div>
+    </section>
+
+    <section class="st-sec" id="giai-thich" aria-labelledby="h-help">
+      <h2 id="h-help">Giải thích</h2>
+      <dl class="st-help" id="help"></dl>
+      <div class="st-sources" id="sources"></div>
+    </section>
+
+    <section class="st-sec" aria-labelledby="h-log">
+      <h2 id="h-log">Các lần đo</h2>
+      <figure class="st-fig" id="log"></figure>
+    </section>
+  </main>
+
+  <div class="st-tip" id="tip" role="status" hidden></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
