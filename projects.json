@@ -118,6 +118,27 @@
       "teamVi": "3 designer"
     },
     {
+      "title": "Parakeet",
+      "id": "parakeet",
+      "home": true,
+      "featured": true,
+      "access": "public",
+      "image": "/assets/img/covers/cover-07.webp",
+      "color": "#6AB4CF",
+      "year": "2024",
+      "tags": "Education, AR mobile app",
+      "tagsVi": "Giáo dục, Ứng dụng AR",
+      "lead": "An AR app that makes learning English fun for kids: new words appear as 3D objects in the room, and a virtual assistant helps them practise speaking anytime, anywhere.",
+      "leadVi": "Ứng dụng AR giúp trẻ em học tiếng Anh vui hơn: từ mới hiện ra thành vật thể 3D ngay trong phòng, và trợ lý ảo cùng các em luyện nói mọi lúc, mọi nơi.",
+      "role": "UI/UX Designer",
+      "timeline": "10 weeks",
+      "timelineVi": "10 tuần",
+      "platform": "Mobile app",
+      "platformVi": "Ứng dụng di động",
+      "team": "3 designers",
+      "teamVi": "3 designer"
+    },
+    {
       "title": "Mass&Matter",
       "id": "massmatter",
       "home": true,

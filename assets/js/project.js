@@ -83,9 +83,10 @@
   function buildCase() {
     if (template) template.remove();          // its images never load
     const dir = `assets/case/${p.id}/`;
-    const set = (n, ext) => cs.widths.map((w) => `${dir}${n}-${w}.${ext} ${w}w`).join(', ');
+    const widths = study.widths || cs?.widths;   // Parakeet stops at 1920 (its source size)
+    const set = (n, ext) => widths.map((w) => `${dir}${n}-${w}.${ext} ${w}w`).join(', ');
     const sizes = sizesAttr();
-    const fallbackW = custom ? null : cs.widths.includes(1440) ? 1440 : cs.widths[0];
+    const fallbackW = custom ? null : widths.includes(1440) ? 1440 : widths[0];
     const frag = document.createDocumentFragment();
     study.slices.forEach((s, i) => {
       const n = String(i + 1).padStart(2, '0');

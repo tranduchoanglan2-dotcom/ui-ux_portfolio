@@ -91,11 +91,11 @@ assets/js/avatar.js    Avatar Home + About: pixel art → ảnh thật khi hover
 assets/js/home.js | works.js | project.js | about.js   Logic từng trang
 assets/vendor/  gsap 3.15 (+CustomEase, ScrollTrigger, SplitText), lenis 1.3, lil-gui 0.21
 assets/icons/   favicon.svg + favicon.ico + apple-touch-icon.png (ô vuông tím của logo cũ, link trong <head> mọi trang)
-assets/img/     covers/cover-01…06.webp (+ .jpg gốc; 331:243, ảnh thật từ Figma Home 3265:50747),
+assets/img/     covers/cover-01…06.webp (+ .jpg gốc; 331:243, ảnh thật từ Figma Home 3265:50747; cover-07.webp = Parakeet, cắt từ case study),
                 avatar-pixel.webp + avatar-real.webp (tách nền, Figma 3340:63972; avatar.jpg cũ không dùng);
                 other/other-*.webp (9 dự án thật, Figma 3370:117874, 1212×948; khung preview 448:337 cắt ~2% trên/dưới);
                 project-01…07.jpg, other/other-*.jpg (list cũ, không còn dùng) — placeholder
-assets/case/<id>/  Lát case study <nn>-<960|1440|1920|2880>.avif|webp (vime, mseller, locapay, kept, winni)
+assets/case/<id>/  Lát case study <nn>-<960|1440|1920|2880>.avif|webp (vime, mseller, locapay, kept, winni, parakeet)
 tools/measure.mjs  Lighthouse → speed.json (measure | merge), chạy trong workflow measure.yml
 tools/          slice_case_study.py + case-studies.json (band Figma → lát ảnh + manifest, alt text)
 ```
@@ -107,7 +107,8 @@ tools/          slice_case_study.py + case-studies.json (band Figma → lát ả
   `pixel.js`, `connect.js` và trang gọi `DP.createTuner`, nên `tuner.js` phải đứng trước.
 - **Case study**: `project.js` đọc `CASE_STUDIES[p.id]`; có → dựng lát `<picture>` (AVIF/WebP,
   srcset, lazy) và xoá `.p-template`; không có → template placeholder. Cập nhật ảnh/alt: xem
-  docstring `tools/slice_case_study.py` (`--meta` chỉ làm lại alt + màu nền).
+  docstring `tools/slice_case_study.py` (`--meta` chỉ làm lại alt + màu nền). Nguồn chỉ rộng 1920 (Parakeet,
+  tải từ Behance) thì đặt `scale: 1` + `widths` riêng trong `case-studies.json`. Chi tiết: HANDOFF mục 24.
 - **Let's talk**: `DP.Connect` (`open`, `close`, `isOpen`). Khi mở: Lenis trang dừng, phần còn lại
   `inert`, URL `#lets-talk`. Script trang nào lắng nghe chuột toàn cửa sổ phải bỏ qua khi
   `DP.Connect.isOpen` (như `home.js`). Hover thanh tím = `.hl` + `highlight()`; pill đen = `.dp-pill`.

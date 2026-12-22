@@ -539,6 +539,17 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
 - Lỗi đã gặp: cột biểu đồ cao lên sau khi vẽ làm trang dài thêm 139px lúc đang cuộn → chừa sẵn chỗ cho cột cao nhất.
   Ký tự `√` vỡ hình trong Cascadia Mono → dùng `[x]`.
 
+## 24. Dự án Parakeet (23/12)
+- **Nguồn**: 24 ảnh WebP lưu từ Behance (226701451), rộng 1920, có 7 ảnh rộng 1932 (cắt giữa còn 1920). Thư mục tên
+  "Paraket" nhưng trong thiết kế ghi "Parakeet" → dùng tên trong thiết kế, id `parakeet`.
+- **Lát ảnh**: ghép 24 ảnh thành một PNG 1920 × 89180 rồi chạy `slice_case_study.py` với `scale: 1`,
+  `widths: [960, 1440, 1920]` (nguồn không có bản nét hơn 1920). Ra 52 lát, 17 MB cả AVIF và WebP.
+  `project.js` đọc `study.widths` nếu có, không thì dùng danh sách chung.
+- **Cover** `cover-07.webp`: cắt từ phần "Communicate with the virtual assistant" (không chữ, vì tên dự án đè lên ở hero).
+- **Thông tin**: lấy từ case study: 10 tuần, 3 người (Yến Nhi, Linh Huyền, Hoàng Lân), 15 flow, 150+ màn hình.
+  **Suy đoán, cần người dùng xác nhận**: năm `2024` (lịch trong màn hình là tháng 6/2024) và vai trò `UI/UX Designer`.
+- Works có 7 dự án nên Mass&Matter nằm một mình ở hàng cuối trên desktop.
+
 ## Kiểm tra đã dùng trong chat
 Script Playwright (Node) chạy trên server tĩnh cổng 8765: viewport 1440×982, chờ preloader,
 rê chuột tới item, chụp màn hình, so cạnh nhau với ảnh chụp Figma (`get_screenshot`), đọc
