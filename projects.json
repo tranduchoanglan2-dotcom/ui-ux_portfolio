@@ -120,7 +120,7 @@
     {
       "title": "Parakeet",
       "id": "parakeet",
-      "home": true,
+      "home": false,
       "featured": true,
       "access": "public",
       "image": "/assets/img/covers/cover-07.webp",
