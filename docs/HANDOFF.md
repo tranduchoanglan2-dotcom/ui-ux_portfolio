@@ -395,6 +395,9 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
 - CSS: `.orow .c4 .mask` thêm `padding-left: 18uw`. Dòng chỉ có một hàng chữ thì ô co vừa chữ,
   nên khi hover chữ dịch -18 bị mask cắt mất chữ đầu (gặp ở Mass&Matter). Mobile đặt lại 0.
 - Bản dịch VI cho 9 chuỗi Service/Domain mới trong `i18n.js` (giữ 2 chuỗi cũ).
+- **24/12: thêm SubOptic 26-27** (bản làm mới của SubOptic, link `sub-26-27-website-refresh.webflow.io`), đặt ngay
+  trên SubOptic cũ. Ảnh `other-suboptic-2627.webp` không có trong Figma: chụp hero 1440×810 @2x rồi ghép phối cảnh vào
+  màn hình của `other-exa.webp`. Lúc chụp đã bỏ class `nav-preview` và các nhãn "Work in progress" của site.
 
 ## 19. Tên miền, email, Git, GitHub Pages (16–17/12)
 - **Tên miền** `dylantran.me`: DNS ở Cloudflare, gắn vào project Netlify `dylan-tran-portfolio`
@@ -547,7 +550,7 @@ Nguồn: Figma section `3370:117874` (9 frame 808×632, mỗi frame có link ghi
   `project.js` đọc `study.widths` nếu có, không thì dùng danh sách chung.
 - **Cover** `cover-07.webp`: cắt từ phần "Communicate with the virtual assistant" (không chữ, vì tên dự án đè lên ở hero).
 - **Thông tin**: lấy từ case study: 10 tuần, 3 người (Yến Nhi, Linh Huyền, Hoàng Lân), 15 flow, 150+ màn hình.
-  **Suy đoán, cần người dùng xác nhận**: năm `2024` (lịch trong màn hình là tháng 6/2024) và vai trò `UI/UX Designer`.
+  Năm `2024` và vai trò `UI/UX Designer`: người dùng đã xác nhận (23/12).
 - Works có 7 dự án nên Mass&Matter nằm một mình ở hàng cuối trên desktop.
 
 ## Kiểm tra đã dùng trong chat

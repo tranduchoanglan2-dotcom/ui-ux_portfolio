@@ -93,7 +93,7 @@ assets/vendor/  gsap 3.15 (+CustomEase, ScrollTrigger, SplitText), lenis 1.3, li
 assets/icons/   favicon.svg + favicon.ico + apple-touch-icon.png (ô vuông tím của logo cũ, link trong <head> mọi trang)
 assets/img/     covers/cover-01…06.webp (+ .jpg gốc; 331:243, ảnh thật từ Figma Home 3265:50747; cover-07.webp = Parakeet, cắt từ case study),
                 avatar-pixel.webp + avatar-real.webp (tách nền, Figma 3340:63972; avatar.jpg cũ không dùng);
-                other/other-*.webp (9 dự án thật, Figma 3370:117874, 1212×948; khung preview 448:337 cắt ~2% trên/dưới);
+                other/other-*.webp (10 dự án thật: 9 từ Figma 3370:117874 + SubOptic 26-27 ghép mockup, 1212×948; khung preview 448:337 cắt ~2% trên/dưới);
                 project-01…07.jpg, other/other-*.jpg (list cũ, không còn dùng) — placeholder
 assets/case/<id>/  Lát case study <nn>-<960|1440|1920|2880>.avif|webp (vime, mseller, locapay, kept, winni, parakeet)
 tools/measure.mjs  Lighthouse → speed.json (measure | merge), chạy trong workflow measure.yml
